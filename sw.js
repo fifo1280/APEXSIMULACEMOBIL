@@ -1,0 +1,13 @@
+const V = 'apex-mobil-v1';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'js/engine.js', 'js/audio.js', 'js/ui.js', 'js/app.js', 'data/data.json', 'data/audio.json', 'data/budik.mp3',
+  'panel/panel.html', 'panel/panel2.html', 'panel/state.js', 'fonts/LiberationSans-Regular.ttf', 'fonts/LiberationSans-Bold.ttf', 'fonts/LiberationSerif-Regular.ttf', 'fonts/LiberationSerif-Bold.ttf',
+  'fonts/lmsans10-regular.otf', 'fonts/lmsans10-bold.otf', 'img/dpml_mark.png', 'img/logo.png', 'img/panel_foto.jpg', 'img/panel_ad.jpg', 'img/icon-192.png', 'img/icon-512.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => {
+    if (res.ok && new URL(e.request.url).origin === location.origin) { const cp = res.clone(); caches.open(V).then(c => c.put(e.request, cp)); }
+    return res;
+  })));
+});
