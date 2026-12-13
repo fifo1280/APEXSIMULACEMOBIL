@@ -27,8 +27,8 @@
   // ---------- panely
   const layer = $('panelLayer'), fr = $('panelFrame');
   window.APEX_PANEL_STATE = () => eng.panelState();
-  function openPanel(n) { fr.src = 'panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'; layer.hidden = false; audio.unlock(); }
-  function closePanel() { layer.hidden = true; fr.src = 'about:blank'; }
+  function openPanel(n) { fr.src = 'panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'; layer.hidden = false; $('bAnn').hidden = false; $('bClose').hidden = false; audio.unlock(); }
+  function closePanel() { layer.hidden = true; $('bAnn').hidden = true; $('bClose').hidden = true; fr.src = 'about:blank'; }
   $('bP1').onclick = () => openPanel(1); $('bP2').onclick = () => openPanel(2); $('bClose').onclick = closePanel;
   $('bAnn').onclick = () => { audio.unlock(); disp.act(['announce']); };
   $('bPdf').onclick = () => { $('pdfLayer').hidden = false; }; $('bPdfX').onclick = () => { $('pdfLayer').hidden = true; };
