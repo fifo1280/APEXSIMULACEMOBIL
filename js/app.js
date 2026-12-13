@@ -30,6 +30,8 @@
   function openPanel(n) { fr.src = 'panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'; layer.hidden = false; audio.unlock(); }
   function closePanel() { layer.hidden = true; fr.src = 'about:blank'; }
   $('bP1').onclick = () => openPanel(1); $('bP2').onclick = () => openPanel(2); $('bClose').onclick = closePanel;
+  $('bAnn').onclick = () => { audio.unlock(); disp.act(['announce']); };
+  $('bPdf').onclick = () => { $('pdfLayer').hidden = false; }; $('bPdfX').onclick = () => { $('pdfLayer').hidden = true; };
   $('bFs').onclick = () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen || el.webkitRequestFullscreen).call(el)).catch(() => {}); };
   let bc = null; try { bc = new BroadcastChannel('apex_state'); } catch (e) {}
   // ---------- wake lock

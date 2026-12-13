@@ -1,5 +1,5 @@
-const V = 'apex-mobil-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'js/engine.js', 'js/audio.js', 'js/ui.js', 'js/app.js', 'data/data.json', 'data/audio.json', 'data/budik.mp3',
+const V = 'apex-mobil-v2';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'js/engine.js', 'js/audio.js', 'js/config.js', 'js/users.js', 'js/ui.js', 'js/app.js', 'data/data.json', 'data/audio.json', 'data/budik.mp3', 'pdf/prehled_sluzeb.pdf', 'pdf/sluzebni_texty.pdf',
   'panel/panel.html', 'panel/panel2.html', 'panel/state.js', 'fonts/LiberationSans-Regular.ttf', 'fonts/LiberationSans-Bold.ttf', 'fonts/LiberationSerif-Regular.ttf', 'fonts/LiberationSerif-Bold.ttf',
   'fonts/lmsans10-regular.otf', 'fonts/lmsans10-bold.otf', 'img/dpml_mark.png', 'img/logo.png', 'img/panel_foto.jpg', 'img/panel_ad.jpg', 'img/icon-192.png', 'img/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -300,7 +300,9 @@
           const y = 52 + n * 84, rect = [14, y + 20, 226, y + 66]; this.text(m[0], 16, y + 7, sm()); this.field(rect, m[1], 32);
           if (this.sSel === n) caret(rect, m[1], 32); this.buttons.push([rect, ['sfield', n]]);
         });
-        this.text('Ent – potvrdit · prázdné + Ent – zrušit', 16, 238, { size: 12, fill: fg });
+        const kk = this.sf.kod.replace(/^0+/, '') || (this.sf.kod ? '0' : ''), nm = kk ? (e.D.special[kk] || e.D.stcodes[kk] || '') : '';
+        if (this.sf.kod) this.text(nm || 'Neznámý kód', 16, 232, { size: 20, bold: true, fill: nm ? fg : [200, 40, 30] });
+        this.text('Ent – potvrdit · prázdné + Ent – zrušit', 16, 262, { size: 12, fill: fg });
       } else if (mode === 'params') {
         this.text('Služba', 20, 69, sm()); this.field([14, 82, 200, 142], this.fields.sluzba, 34);
         this.text('Typ JŘ', 20, 185, sm()); this.field([14, 198, 200, 258], this.fields.typ, 34);
@@ -374,11 +376,11 @@
       if (k === 'goto') this.go(a[1]);
       else if (k === 'esc') { const back = { menu2: 'menu', settings: 'menu2', evcset: 'settings', timeset: 'settings', service_text: 'menu2', announcer: 'menu2', version: 'menu2', bright: 'menu2', skip: 'main' }; this.screen = back[this.screen] || 'main'; }
       else if (k === 'close') { e.driver = null; e.phase = 'idle'; e.stops = []; e.duty = null; e.dutyCode = ''; this.screen = 'main'; this.flash('Odpočet uzavřen'); }
-      else if (k === 'open') { if (e.driver) this.flash('Odpočet je již otevřen'); else if (e.autoLogin) { this.login(e.evc, '0', '000001'); } else this.go('login'); }
-      else if (k === 'step') e.step(a[1]);
+      else if (k === 'open') { if (e.driver) this.flash('Odpočet je již otevřen'); else if (e.autoLogin && this.lastDrv()) { this.login(e.evc, this.lastDrv()); } else this.go('login'); }
+      else if (k === 'step') { if (e.skipmode) e.step(a[1]); }
       else if (k === 'announce') { this.audio.unlock(); e.manualAnnounce(); }
       else if (k === 'night') { this.night = !this.night; try { localStorage.setItem('apex_night', this.night ? '1' : '0'); } catch (x) {} this.screen = 'main'; }
-      else if (k === 'skipmode') { e.skipmode = true; this.go('skip'); this.scroll.skip = 0; }
+      else if (k === 'skipmode') { e.skipmode = true; this.screen = 'main'; }
       else if (k === 'skipoff') e.skipmode = false;
       else if (k === 'skipstop') { const i = a[1]; if (i > 0 && i < e.stops.length - 1) { if (e.skipped.has(i)) e.skipped.delete(i); else e.skipped.add(i); } }
       else if (k === 'scroll') { const mx = Math.max(0, Math.ceil((a[1] === 'skip' ? e.stops.length : 0) / 2) - 6); this.scroll[a[1]] = Math.max(0, Math.min(mx, this.scroll[a[1]] + a[2])); }
@@ -390,9 +392,19 @@
       else if (k === 'tfield') this.tsel = a[1]; else if (k === 'afield') this.asel = a[1]; else if (k === 'sfield') this.sSel = a[1];
       else if (k === 'pad') this.pad(a[1]);
     }
-    login(evc, pw, kod) {
-      const e = this.e; e.driver = { jmeno: 'č. ' + kod }; e.evc = evc; e.sessionT0 = Date.now();
-      try { localStorage.setItem('apex_evc', evc); } catch (x) {}
+    lastDrv() { try { return JSON.parse(localStorage.getItem('apex_lastdrv')); } catch (x) { return null; } }
+    async doLogin() {
+      if (this.busy) return; this.busy = true; this.flash('Ověřuji…', 10);
+      try {
+        const d = await ApexUsers.auth(this.lf.kod, this.lf.heslo);
+        if (d) { this.login(this.lf.evc, d); this.flash('Přihlášen: ' + d.jmeno, 2.5); }
+        else { this.lf.heslo = ''; this.loginSel = 1; this.flash(ApexUsers.count() || ApexUsers.online() ? 'Chybný kód řidiče nebo heslo' : 'Seznam řidičů se nepodařilo stáhnout', 3); }
+      } catch (e) { this.flash('Přihlášení se nezdařilo', 3); }
+      this.busy = false;
+    }
+    login(evc, d) {
+      const e = this.e; e.driver = d; e.evc = evc; e.sessionT0 = Date.now();
+      try { localStorage.setItem('apex_evc', evc); localStorage.setItem('apex_lastdrv', JSON.stringify(d)); } catch (x) {}
       this.go('params');
     }
     pad(c) {
@@ -407,7 +419,7 @@
         else if (c === 'l' || c === 'r') this.sSel = c === 'l' ? 0 : 1;
         else if (c === 'ent') {
           if (this.sSel === 0 && (this.sf.linka || this.sf.kod)) this.sSel = 1;
-          else { e.stext = (this.sf.linka || this.sf.kod) ? { line: this.sf.linka, kod: this.sf.kod } : null; this.flash(e.stext ? 'Služební text nastaven' : 'Služební text zrušen'); this.screen = 'menu2'; }
+          else { const [ok, msg] = e.setStext(this.sf.linka, this.sf.kod); this.flash(msg, 2.5); if (ok) this.screen = 'menu2'; }
         }
       } else if (s === 'login') {
         const key = ['evc', 'heslo', 'kod'][this.loginSel], mx = [8, 8, 6][this.loginSel];
@@ -416,7 +428,7 @@
         else if (c === 'ent') {
           if (this.loginSel < 2) this.loginSel++;
           else if (!this.lf.evc || !this.lf.heslo || !this.lf.kod) this.flash('Vyplňte ev. číslo, heslo i kód řidiče');
-          else this.login(this.lf.evc, this.lf.heslo, this.lf.kod);
+          else this.doLogin();
         }
       } else if (s === 'params') {
         const key = this.fieldSel === 0 ? 'sluzba' : 'typ', maxlen = this.fieldSel === 0 ? 3 : 1; let txt = this.fields[key];

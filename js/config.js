@@ -1,0 +1,2 @@
+// Sdílený seznam řidičů (kód, jméno, salt, hash – hesla nejsou v čitelné podobě). Bez "/raw/<revize>/" míří na vždy nejnovější verzi gistu.
+window.APEX_CFG = { remote: 'https://gist.githubusercontent.com/fifo1280/c52d3c00e2f5d1461dbeed103dd59a42/raw/ac81c67bf772f3334100407e9f2bb3320ac1c483/gistfile1.txt' };

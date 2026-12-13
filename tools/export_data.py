@@ -32,7 +32,8 @@ for typ in (1, 2, 3):
             ids.append(tkey[t["id"]])
         dd[code] = ids
     res["types"][typ] = {"date": d.isoformat(), "duties": dd}
-res.update(stops=snames, zones=szone, lines=lines, heads=heads, trips=trips)
+from apexsim.stext import SPECIAL, stop_codes
+res.update(special=SPECIAL, stcodes=stop_codes(g), stops=snames, zones=szone, lines=lines, heads=heads, trips=trips)
 json.dump(res, open(os.path.join(out, "data.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
 print(len(trips), "spoju", len(snames), "zastavek", os.path.getsize(os.path.join(out, "data.json"))//1024, "kB")
 # audio

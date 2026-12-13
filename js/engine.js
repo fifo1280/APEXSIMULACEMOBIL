@@ -129,6 +129,15 @@
       if (this.trip_ && norm(nm) === 'fugnerova' && TRANSFER[this.trip_.line]) return 'Fügnerova Přestup na ' + TRANSFER[this.trip_.line];
       return nm;
     }
+    setStext(linka, kod) {
+      linka = String(linka).trim(); kod = String(kod).trim();
+      if (!linka && !kod) { this.stext = null; return [true, 'Služební text zrušen']; }
+      let dest = '';
+      if (kod) { const k = kod.replace(/^0+/, '') || '0'; dest = this.D.special[k] || this.D.stcodes[k] || ''; if (!dest) return [false, 'Neznámý kód ' + kod]; }
+      if (this.trip_ || this.duty) { this.duty = null; this.dutyCode = ''; this.trip_ = null; this.stops = []; this.phase = 'idle'; this.pz_at = null; this.skipped.clear(); }
+      this.stext = { line: linka, dest, kod };
+      return [true, 'Služební text nastaven'];
+    }
     // ------------------------------------------------ hlášení
     announce(kind, name) {
       const m = this.audioMap[name] || {};
