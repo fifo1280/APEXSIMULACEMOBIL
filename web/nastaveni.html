@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Nastavení simulace</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css"><script src="theme.js"></script>
+<style>.row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.row2 input[type=number],.row2 input[type=text]{width:84px}.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.tg:last-child{border:0}
+button.b{font:600 15px Inter,system-ui,sans-serif;padding:10px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--acc-ink)}button.b.g{background:var(--surface2);color:var(--ink);box-shadow:var(--shadow)}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;border:0;flex:none}.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.sw.on{background:var(--ok)}.sw.on::after{left:25px}small.m{color:var(--mut)}</style></head><body>
+<header><div class="in"><span class="logo"></span><div><h1>Nastavení simulace</h1><p>Totéž co F3 na počítači, plus jas a noční zobrazení.</p></div></div></header>
+<main>
+<div class="panel"><label>Čas simulace</label>
+ <div class="row2"><input id="h" type="number" min="0" max="23" placeholder="hod"><input id="m" type="number" min="0" max="59" placeholder="min"><input id="s" type="number" min="0" max="59" placeholder="sek">
+ <button class="b" id="setT">Nastavit</button><button class="b g" id="realT">Skutečný čas</button></div><small class="m" id="nowT"></small></div>
+<div class="panel">
+ <div class="tg"><div><b>Automatické přihlášení</b><br><small class="m">Odpočet se otevře posledním řidičem bez zadávání</small></div><button class="sw" id="auto"></button></div>
+ <div class="tg"><div><b>Ozvěna hlášení</b><br><small class="m">Lehká ozvěna nahrávek</small></div><button class="sw" id="echo"></button></div>
+ <div class="tg"><div><b>Noční zobrazení APEXu</b></div><button class="sw" id="night"></button></div>
+ <div class="tg"><div><b>Jas displeje</b></div><input id="br" type="range" min="25" max="100" step="5"></div>
+</div>
+<div class="panel"><label>Evidenční číslo vozu</label><div class="row2"><input id="evc" type="text" maxlength="4" inputmode="numeric"><button class="b" id="setEvc">Uložit</button></div></div>
+<div class="panel"><label>Řidiči (sdílený seznam)</label><div class="hint" id="drv"></div><div class="row2"><button class="b g" id="refr">Načíst znovu</button></div></div>
+</main>
+<script>
+const E=top.APEX_ENGINE,D=top.APEX_DISPLAY,$=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function paint(){ $('auto').classList.toggle('on',E.autoLogin);$('echo').classList.toggle('on',E.echo);$('night').classList.toggle('on',D.night);$('br').value=Math.round(D.brightness*100);$('evc').value=E.evc;
+ $('drv').textContent='Řidičů v paměti: '+top.ApexUsers.count()+(top.ApexUsers.online()?' · seznam je aktuální':' · offline (uložená kopie)') }
+function clock(){$('nowT').textContent='Teď v simulaci: '+top.ApexEngine.hms(E.now())+(E.tOffset?' (posunuto o '+Math.round(E.tOffset/60)+' min)':'')}
+$('setT').onclick=()=>{const h=+$('h').value||0,m=+$('m').value||0,s=+$('s').value||0;if(h>23||m>59||s>59){alert('Neplatný čas');return}E.setTime(h,m,s);clock()};
+$('realT').onclick=()=>{E.tOffset=0;if(E.dutyCode)E.setService(E.dutyCode,E.typ,true);clock()};
+$('auto').onclick=()=>{E.autoLogin=!E.autoLogin;sv('apex_autologin',E.autoLogin?1:0);paint()};
+$('echo').onclick=()=>{E.echo=!E.echo;top.APEX_AUDIO.echo=E.echo;sv('apex_echo',E.echo?1:0);paint()};
+$('night').onclick=()=>{D.night=!D.night;sv('apex_night',D.night?1:0);paint()};
+$('br').oninput=()=>{D.brightness=$('br').value/100};
+$('setEvc').onclick=()=>{const v=$('evc').value.replace(/\D/g,'').slice(0,4);if(v){E.evc=v;sv('apex_evc',v)}paint()};
+$('refr').onclick=async()=>{await top.ApexUsers.refresh();paint()};
+paint();clock();setInterval(clock,1000);
+</script></body></html>

@@ -89,7 +89,7 @@
       this.duties = {};
       for (const k in T.duties) this.duties[k] = T.duties[k];
     }
-    dutyTrips(code) { const ids = this.duties[code]; return ids ? ids.map(i => this.trip(i)) : null; }
+    dutyTrips(code, typ) { const ids = (typ ? this.D.types[typ].duties : this.duties)[code]; return ids ? ids.map(i => this.trip(i)) : null; }
     // ------------------------------------------------ služba
     setService(code, typ, force) {
       if (!this.driver && !force) return [false, 'Nejprve se přihlaste (Menu → Otevření odpočtu)'];

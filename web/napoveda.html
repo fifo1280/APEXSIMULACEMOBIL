@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>Nápověda</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css"><script src="theme.js"></script>
+<style>dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0;color:var(--mut)}pre{background:var(--surface2);padding:12px;border-radius:10px;overflow:auto;font-size:13px;box-shadow:var(--shadow)}</style></head><body>
+<header><div class="in"><span class="logo"></span><div><h1>Nápověda</h1><p>Ovládání mobilní verze APEX simulátoru.</p></div></div></header>
+<main>
+<div class="panel"><h2 style="margin-top:0">Jak začít</h2>
+<ol><li>V APEXu stiskni <b>Menu → Otevření odpočtu</b> a přihlas se (ev. číslo, heslo, kód řidiče).</li>
+<li>Zadej <b>Služba/Typ JŘ</b> (tramvaje 001–099, autobusy 101–699; typ 1 pracovní den, 2 sobota, 3 neděle/svátek).</li>
+<li>Jízda běží sama. <b>Vyhlaš</b> spustí hlášení; ◀ ▶ fungují po zapnutí <b>Menu → Další → Vynechání zastávek</b>, ▲ ho ukončí.</li></ol></div>
+<div class="panel"><h2 style="margin-top:0">Co kde je</h2><dl>
+<dt>Panel 1 / Panel 2</dt><dd>Nabídka → Panely. Dole je tlačítko Vyhlásit, vpravo nahoře Zavřít.</dd>
+<dt>Hledání spojů (F4)</dt><dd>Odjezdy ze zastávky, služba spoje, tlačítko Zadat do APEXu a synchronizace času.</dd>
+<dt>Nastavení (F3)</dt><dd>Čas simulace, automatické přihlášení, ev. číslo, ozvěna, noc, jas.</dd>
+<dt>PDF (F5, F6)</dt><dd>Přehled služeb a kódy služebních textů.</dd>
+<dt>Služební text</dt><dd>APEX: Menu → Další → Služební text (linka a/nebo kód cíle, Ent potvrdí).</dd>
+<dt>Klávesnice (počítač)</dt><dd>číslice, Enter, Backspace, Esc, šipky, mezerník = Vyhlaš.</dd></dl></div>
+<div class="panel"><h2 style="margin-top:0">Diagnostika (F10)</h2><pre id="dg"></pre></div>
+</main>
+<script>
+const E=top.APEX_ENGINE,D=top.APEX_DISPLAY;
+function dg(){const i=E.info();$('dg').textContent=[
+ 'čas simulace: '+i.clock+'  (posun '+E.tOffset+' s)','datum JŘ: '+E.date+' · typ '+E.typ,'služba: '+(E.dutyCode||'-')+' · spoj '+((E.ti||0)+1)+'/'+(E.duty?E.duty.length:0),
+ 'fáze: '+E.phase+' · i='+E.i+' j='+E.j,'obrazovka: '+D.screen+' · noc '+D.night,'řidič: '+(E.driver?E.driver.jmeno:'-'),
+ 'řidičů v paměti: '+top.ApexUsers.count()+' ('+(top.ApexUsers.online()?'online':'offline')+')','hlášení: '+(E.ann.cur?E.ann.cur.text+' → '+(E.ann.cur.file||'bez nahrávky'):'-'),
+ 'prohlížeč: '+navigator.userAgent].join('\n')}
+function $(i){return document.getElementById(i)}dg();setInterval(dg,1000);
+</script></body></html>

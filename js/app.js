@@ -27,11 +27,13 @@
   // ---------- panely
   const layer = $('panelLayer'), fr = $('panelFrame');
   window.APEX_PANEL_STATE = () => eng.panelState();
-  function openPanel(n) { fr.src = 'panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'; layer.hidden = false; $('bAnn').hidden = false; $('bClose').hidden = false; audio.unlock(); }
+  function openUrl(u) { fr.src = u; layer.hidden = false; $('bAnn').hidden = !/^panel\//.test(u); $('bClose').hidden = false; audio.unlock(); }
+  window.APEX_OPEN = openUrl; window.APEX_AUDIO = audio;
+  function openPanel(n) { openUrl('panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'); }
   function closePanel() { layer.hidden = true; $('bAnn').hidden = true; $('bClose').hidden = true; fr.src = 'about:blank'; }
-  $('bP1').onclick = () => openPanel(1); $('bP2').onclick = () => openPanel(2); $('bClose').onclick = closePanel;
+  $('bP1').onclick = () => openPanel(1); $('bP2').onclick = () => openPanel(2); $('bClose').onclick = closePanel; $('bMenu').onclick = () => openUrl('web/menu.html');
   $('bAnn').onclick = () => { audio.unlock(); disp.act(['announce']); };
-  window.APEX_PDF = () => { $('pdfLayer').hidden = false; }; $('bPdfX').onclick = () => { $('pdfLayer').hidden = true; };
+  window.APEX_PDF = () => openUrl('web/menu.html'); $('bPdfX').onclick = () => { $('pdfLayer').hidden = true; };
   $('bFs').onclick = () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen || el.webkitRequestFullscreen).call(el)).catch(() => {}); };
   let bc = null; try { bc = new BroadcastChannel('apex_state'); } catch (e) {}
   // ---------- wake lock

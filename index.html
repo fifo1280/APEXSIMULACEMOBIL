@@ -36,10 +36,10 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
 <body>
 <div id="app">
   <div id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
-  <div id="bar"><button id="bP1">Panel 1</button><button id="bP2">Panel 2</button><button id="bFs">Celá obrazovka</button></div>
+  <div id="bar"><button id="bP1">Panel 1</button><button id="bP2">Panel 2</button><button id="bMenu">Nabídka</button><button id="bFs">Celá obrazovka</button></div>
 </div>
 <div id="panelLayer" hidden><iframe id="panelFrame" src="about:blank"></iframe></div><button id="bClose" hidden>Zavřít</button><button id="bAnn" hidden>🔊 Vyhlásit</button>
-<div id="pdfLayer" hidden><div id="pdfBox"><h3>PDF</h3><a href="pdf/prehled_sluzeb.pdf" target="_blank" rel="noopener">Přehled služeb</a><a href="pdf/sluzebni_texty.pdf" target="_blank" rel="noopener">Služební texty – kódy</a><button id="bPdfX">Zavřít</button></div></div>
+<div id="pdfLayer" hidden style="display:none"><div id="pdfBox"><h3>PDF</h3><a href="pdf/prehled_sluzeb.pdf" target="_blank" rel="noopener">Přehled služeb</a><a href="pdf/sluzebni_texty.pdf" target="_blank" rel="noopener">Služební texty – kódy</a><button id="bPdfX">Zavřít</button></div></div>
 <div id="loading">Načítám jízdní řády…</div>
 <script src="js/config.js"></script><script src="js/users.js"></script><script src="js/engine.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/app.js"></script>
 </body>
