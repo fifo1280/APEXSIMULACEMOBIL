@@ -10,7 +10,7 @@ button.b{font:600 15px Inter,system-ui,sans-serif;padding:10px 16px;border-radiu
  <div class="row2"><input id="h" type="number" min="0" max="23" placeholder="hod"><input id="m" type="number" min="0" max="59" placeholder="min"><input id="s" type="number" min="0" max="59" placeholder="sek">
  <button class="b" id="setT">Nastavit</button><button class="b g" id="realT">Skutečný čas</button></div><small class="m" id="nowT"></small></div>
 <div class="panel">
- <div class="tg"><div><b>Automatické přihlášení</b><br><small class="m">Odpočet se otevře posledním řidičem bez zadávání</small></div><button class="sw" id="auto"></button></div>
+ <div class="tg"><div><b>Automatické přihlášení</b><br><small class="m">Po spuštění se sám přihlásí poslední řidič (nejdřív je nutné jedno ruční přihlášení)</small></div><button class="sw" id="auto"></button></div>
  <div class="tg"><div><b>Ozvěna hlášení</b><br><small class="m">Lehká ozvěna nahrávek</small></div><button class="sw" id="echo"></button></div>
  <div class="tg"><div><b>Noční zobrazení APEXu</b></div><button class="sw" id="night"></button></div>
  <div class="tg"><div><b>Jas displeje</b></div><input id="br" type="range" min="25" max="100" step="5"></div>
@@ -26,7 +26,7 @@ function paint(){ $('auto').classList.toggle('on',E.autoLogin);$('echo').classLi
 function clock(){$('nowT').textContent='Teď v simulaci: '+top.ApexEngine.hms(E.now())+(E.tOffset?' (posunuto o '+Math.round(E.tOffset/60)+' min)':'')}
 $('setT').onclick=()=>{const h=+$('h').value||0,m=+$('m').value||0,s=+$('s').value||0;if(h>23||m>59||s>59){alert('Neplatný čas');return}E.setTime(h,m,s);clock()};
 $('realT').onclick=()=>{E.tOffset=0;if(E.dutyCode)E.setService(E.dutyCode,E.typ,true);clock()};
-$('auto').onclick=()=>{E.autoLogin=!E.autoLogin;sv('apex_autologin',E.autoLogin?1:0);paint()};
+$('auto').onclick=()=>{if(!E.autoLogin&&!D.lastDrv()){alert('Nejdřív se jednou přihlaste ručně (Menu → Otevření odpočtu).');return}E.autoLogin=!E.autoLogin;sv('apex_autologin',E.autoLogin?1:0);paint()};
 $('echo').onclick=()=>{E.echo=!E.echo;top.APEX_AUDIO.echo=E.echo;sv('apex_echo',E.echo?1:0);paint()};
 $('night').onclick=()=>{D.night=!D.night;sv('apex_night',D.night?1:0);paint()};
 $('br').oninput=()=>{D.brightness=$('br').value/100};

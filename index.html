@@ -16,11 +16,13 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-#cv{display:block;background:#8c8e8c;touch-action:none;border-radius:6px}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+#cv{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#8c8e8c;touch-action:none;border-radius:6px}
 #bar{display:flex;gap:8px;justify-content:center;padding:8px;flex-wrap:wrap}
 #bar button,#bClose{font:600 14px system-ui,sans-serif;color:#e8e8e6;background:#2b2d31;border:1px solid #3a3d42;border-radius:8px;padding:10px 14px;min-width:92px}
 #bar button:active{background:#3a3d42}
+#cv.rot{transform:translate(-50%,-50%) rotate(90deg)}
+@media (orientation:portrait){#bar{flex-wrap:nowrap;gap:6px}#bar button{min-width:0;flex:1;padding:12px 4px;font-size:13px}}
 @media (orientation:landscape) and (max-height:520px){#app{flex-direction:row}#bar{flex-direction:column;justify-content:center;padding:6px;flex-wrap:nowrap}#bar button{min-width:0;padding:10px 8px;font-size:12px}}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1c1d20;z-index:5}
 #panelLayer{position:fixed;inset:0;background:#000;z-index:10}

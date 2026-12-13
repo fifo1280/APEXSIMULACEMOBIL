@@ -389,7 +389,7 @@
       else if (k === 'bright') this.brightness = Math.max(.25, Math.min(1, this.brightness + a[1]));
       else if (k === 'ann') this.annMode = a[1];
       else if (k === 'echo') { e.echo = !e.echo; try { localStorage.setItem('apex_echo', e.echo ? '1' : '0'); } catch (x) {} this.audio.echo = e.echo; }
-      else if (k === 'autologin') { e.autoLogin = !e.autoLogin; try { localStorage.setItem('apex_autologin', e.autoLogin ? '1' : '0'); } catch (x) {} }
+      else if (k === 'autologin') { if (!e.autoLogin && !this.lastDrv()) { this.flash('Nejdřív se jednou přihlaste ručně', 3); return; } e.autoLogin = !e.autoLogin; try { localStorage.setItem('apex_autologin', e.autoLogin ? '1' : '0'); } catch (x) {} }
       else if (k === 'lfield') this.loginSel = a[1]; else if (k === 'field') { this.fieldSel = a[1]; this.cursor = this.fields[a[1] ? 'typ' : 'sluzba'].length; }
       else if (k === 'tfield') this.tsel = a[1]; else if (k === 'afield') this.asel = a[1]; else if (k === 'sfield') this.sSel = a[1];
       else if (k === 'pad') this.pad(a[1]);
@@ -404,10 +404,10 @@
       } catch (e) { this.flash('Přihlášení se nezdařilo', 3); }
       this.busy = false;
     }
-    login(evc, d) {
+    login(evc, d, silent) {
       const e = this.e; e.driver = d; e.evc = evc; e.sessionT0 = Date.now();
       try { localStorage.setItem('apex_evc', evc); localStorage.setItem('apex_lastdrv', JSON.stringify(d)); } catch (x) {}
-      this.go('params');
+      if (!silent) this.go('params');
     }
     pad(c) {
       const e = this.e, s = this.screen, dig = /^\d$/.test(c);

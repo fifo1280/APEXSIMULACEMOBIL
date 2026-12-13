@@ -29,10 +29,20 @@
       }
     }
     async startRing() {
-      this.unlock(); if (!this.ctx || this.ringSrc) return;
-      try { const b = await this.load('data/budik.mp3'), s = this.ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(this.ctx.destination); s.start(); this.ringSrc = s; } catch (e) {}
+      this.unlock(); if (this.ringWant) return; this.ringWant = true;
+      try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400, 1200]); } catch (e) {}
+      this.vib = setInterval(() => { try { if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {} }, 2500);
+      if (!this.ctx) return;
+      try {
+        const b = await this.load('data/budik.mp3');
+        if (!this.ringWant) return;                       // mezitím bylo potvrzeno – nespouštět
+        const s = this.ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(this.ctx.destination); s.start(); this.ringSrc = s;
+      } catch (e) {}
     }
-    stopRing() { if (this.ringSrc) { try { this.ringSrc.stop(); } catch (e) {} this.ringSrc = null; } }
+    stopRing() {
+      this.ringWant = false; clearInterval(this.vib); try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
+      if (this.ringSrc) { try { this.ringSrc.stop(); } catch (e) {} this.ringSrc = null; }
+    }
   }
   G.ApexAudio = Audio_;
 })(window);

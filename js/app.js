@@ -11,17 +11,24 @@
   const disp = new ApexDisplay(cv, eng, audio);
   window.APEX_ENGINE = eng; window.APEX_DISPLAY = disp;
   $('loading').remove();
+  if (eng.autoLogin && disp.lastDrv()) { disp.login(eng.evc, disp.lastDrv(), true); disp.flash('Automaticky přihlášen: ' + disp.lastDrv().jmeno, 3); }
   // ---------- velikost plátna
   function fit() {
     const wrap = $('stage'), bw = wrap.clientWidth, bh = wrap.clientHeight;
-    const s = Math.min(bw / 800, bh / 450), cw = Math.floor(800 * s), ch = Math.floor(450 * s), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const rot = bh > bw; cv.classList.toggle('rot', rot); window.APEX_ROT = rot;
+    const s = rot ? Math.min(bh / 800, bw / 450) : Math.min(bw / 800, bh / 450), cw = Math.floor(800 * s), ch = Math.floor(450 * s), dpr = Math.min(window.devicePixelRatio || 1, 3);
     cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
     cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
     disp.ctx.setTransform(cv.width / 800, 0, 0, cv.height / 450, 0, 0); disp.dirty = true;
   }
   new ResizeObserver(fit).observe($('stage')); fit();
   // ---------- vstup
-  function pos(ev) { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * 800 / r.width, (ev.clientY - r.top) * 450 / r.height]; }
+  function pos(ev) {
+    const r = cv.getBoundingClientRect(), cw = cv.offsetWidth, ch = cv.offsetHeight;
+    if (!window.APEX_ROT) return [(ev.clientX - r.left) * 800 / r.width, (ev.clientY - r.top) * 450 / r.height];
+    const dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+    return [(dy + cw / 2) * 800 / cw, (-dx + ch / 2) * 450 / ch];
+  }
   cv.addEventListener('pointerdown', ev => { ev.preventDefault(); audio.unlock(); const [x, y] = pos(ev); disp.click(x, y); });
   window.addEventListener('keydown', ev => { if (!document.getElementById('panelLayer').hidden) { if (ev.key === 'Escape') closePanel(); return; } disp.key(ev); });
   // ---------- panely
@@ -44,7 +51,7 @@
   function loop(ts) {
     const dt = Math.min(1, (ts - last) / 1000); last = ts;
     eng.tick(dt);
-    if (eng.ring && !ringOn) { ringOn = true; audio.startRing(); } else if (!eng.ring && ringOn) { ringOn = false; audio.stopRing(); }
+    if (eng.ring && !ringOn) { ringOn = true; if (!layer.hidden) closePanel(); audio.startRing(); } else if (!eng.ring && ringOn) { ringOn = false; audio.stopRing(); }
     if (ts - lastDraw > 90) { lastDraw = ts; disp.render(); }
     if (ts - lastPub > 200) {
       lastPub = ts; const st = eng.panelState();
