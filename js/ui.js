@@ -184,13 +184,7 @@
       this.cx = null;
       this.rect(527, 12, 798, 87, WHITE, [100, 100, 100], 1);
       this.text(info.clock, 662, 50, { size: 62, serif: true, fill: [20, 20, 20], align: 'center' });
-      if (e.alarm) {
-        this.cx = 'amber'; const ac = [74, 76, 78], cx = 542, cy = 115, r = 17;
-        this.ellipse(cx - r, cy - r, cx + r, cy + r, null, ac, 2);
-        this.line(cx - 15, cy - 20, cx - 8, cy - 25, ac, 2); this.line(cx + 15, cy - 20, cx + 8, cy - 25, ac, 2);
-        this.line(cx - 11, cy + 14, cx - 15, cy + 22, ac, 2); this.line(cx + 11, cy + 14, cx + 15, cy + 22, ac, 2);
-        this.line(cx, cy, cx - 3, cy - 9, ac, 1.6); this.line(cx, cy, cx + 8, cy + 4, ac, 1.6); this.cx = null;
-      }
+      if (e.alarm) { this.cx = 'amber'; this.alarmIcon(543, 117, 14, { body: [255, 255, 252], rim: [58, 60, 62], face: [255, 255, 252], bell: [58, 60, 62] }); this.cx = null; }
       this.text(info.date, 665, 106, { size: 32, serif: true, fill: [40, 40, 50], align: 'center' });
       this.text('Odjezd', 436, 133, lab); this.text('Služba/linka', 606, 133, lab); this.text('Odchylka', 436, 237, lab); this.text('Ev. číslo', 606, 237, lab);
       this.field([434, 145, 592, 218], info.dep, 45, { align: 'center' }); this.field([604, 145, 782, 218], info.line_txt, 41, { align: 'center' });
@@ -328,14 +322,35 @@
         else this.btn(rect, k, { fill: [245, 245, 243], action: ['pad', k], size: 28 });
       }));
     }
+    alarmIcon(cx, cy, R, c) {
+      // budík: zvonky nahoře, tělo s ciferníkem, ručičky a nožičky
+      const ctx = this.ctx, lw = Math.max(1.4, R * .13), body = c.body, rim = c.rim, face = c.face;
+      const arc = (x, y, r, a0, a1, fill) => { ctx.beginPath(); ctx.arc(x, y, r, a0, a1); ctx.closePath(); ctx.fillStyle = this.col(fill); ctx.fill(); ctx.strokeStyle = this.col(rim); ctx.lineWidth = lw * .8; ctx.stroke(); };
+      // nožičky
+      this.seg([[cx - R * .62, cy + R * .78], [cx - R * .86, cy + R * 1.12]], rim, lw * 1.5);
+      this.seg([[cx + R * .62, cy + R * .78], [cx + R * .86, cy + R * 1.12]], rim, lw * 1.5);
+      // zvonky (půlkruhy vlevo a vpravo nahoře)
+      const bx = R * .62, by = cy - R * .86, br = R * .44;
+      arc(cx - bx, by, br, Math.PI * 1.08, Math.PI * 1.92 + .0, c.bell); arc(cx + bx, by, br, Math.PI * 1.08, Math.PI * 1.92, c.bell);
+      this.seg([[cx - bx, by - br - R * .02], [cx - bx, by - br - R * .12]], rim, lw); this.seg([[cx + bx, by - br - R * .02], [cx + bx, by - br - R * .12]], rim, lw);
+      // tělo
+      this.ellipse(cx - R, cy - R, cx + R, cy + R, body, rim, lw);
+      this.ellipse(cx - R * .78, cy - R * .78, cx + R * .78, cy + R * .78, face, rim, lw * .55);
+      // značky
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, big = i % 3 === 0, r0 = R * (big ? .55 : .63), r1 = R * .71;
+        this.line(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0, cx + Math.sin(a) * r1, cy - Math.cos(a) * r1, rim, big ? lw * .9 : lw * .5); }
+      // ručičky
+      this.seg([[cx, cy], [cx - R * .16, cy - R * .38]], rim, lw * 1.2); this.seg([[cx, cy], [cx + R * .34, cy + R * .12]], rim, lw * .9);
+      this.ellipse(cx - R * .07, cy - R * .07, cx + R * .07, cy + R * .07, rim);
+      // zvukové čárky
+      if (c.waves) { this.seg([[cx - R * 1.32, cy - R * .5], [cx - R * 1.5, cy - R * .2]], rim, lw * .8); this.seg([[cx + R * 1.32, cy - R * .5], [cx + R * 1.5, cy - R * .2]], rim, lw * .8); }
+    }
     ringOverlay() {
       const bg = [255, 214, 30], x0 = 250, y0 = 160, x1 = 550, y1 = 290, e = this.e;
       this.rect(x0 + 5, y0 + 6, x1 + 5, y1 + 6, [60, 60, 58]); this.rect(x0, y0, x1, y1, bg, [30, 30, 30], 4);
-      const cx = x0 + 60, cy = y0 + 58, r = 30, k = [30, 30, 30];
-      this.ellipse(cx - r, cy - r, cx + r, cy + r, [215, 35, 35], k, 3); this.ellipse(cx - .8 * r, cy - .8 * r, cx + .8 * r, cy + .8 * r, [255, 255, 245], k, 2);
-      this.line(cx, cy, cx, cy - .5 * r, k, 3); this.line(cx, cy, cx + .35 * r, cy + .1 * r, k, 3);
-      this.text(e.ring.title, x0 + 100, y0 + 60, { size: 28, bold: true, fill: k });
-      this.text('Klepnutím potvrdíte', x0 + 100, y0 + 95, { size: 16, fill: k });
+      const k = [30, 30, 30]; this.alarmIcon(x0 + 62, y0 + 62, 32, { body: [215, 35, 35], rim: k, face: [255, 255, 245], bell: [240, 190, 20] });
+      this.text(e.ring.title, x0 + 112, y0 + 60, { size: 28, bold: true, fill: k });
+      this.text('Klepnutím potvrdíte', x0 + 112, y0 + 95, { size: 16, fill: k });
     }
     render() {
       const c = this.ctx; this.buttons = []; this.cx = null;
