@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
 #panelLayer{position:fixed;inset:0;background:#000;z-index:10}
 #panelLayer[hidden],#bAnn[hidden],#bClose[hidden]{display:none}
 #panelFrame{position:absolute;inset:0;width:100%;height:100%;border:0}
-#bAnn{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);z-index:20;font:700 16px system-ui,sans-serif;color:#0b3d0b;background:#1edc28;border:2px solid #fff;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px #0008}
+#bAnn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;font:700 16px system-ui,sans-serif;color:#0b3d0b;background:#1edc28;border:2px solid #fff;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px #0008}
 #bAnn:active{background:#fff}
 #pdfLayer{position:fixed;inset:0;background:#000a;z-index:12;display:flex;align-items:center;justify-content:center}#pdfLayer[hidden]{display:none}
 #pdfBox{background:#2b2d31;border:1px solid #3a3d42;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:260px}#pdfBox h3{margin:0 0 4px}#pdfBox a,#pdfBox button{color:#e8e8e6;background:#3a3d42;border-radius:8px;padding:12px 14px;text-decoration:none;font:600 15px system-ui,sans-serif;border:0;text-align:center}
@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
 <body>
 <div id="app">
   <div id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
-  <div id="bar"><button id="bP1">Panel 1</button><button id="bP2">Panel 2</button><button id="bPdf">PDF</button><button id="bFs">Celá obrazovka</button></div>
+  <div id="bar"><button id="bP1">Panel 1</button><button id="bP2">Panel 2</button><button id="bFs">Celá obrazovka</button></div>
 </div>
 <div id="panelLayer" hidden><iframe id="panelFrame" src="about:blank"></iframe></div><button id="bClose" hidden>Zavřít</button><button id="bAnn" hidden>🔊 Vyhlásit</button>
 <div id="pdfLayer" hidden><div id="pdfBox"><h3>PDF</h3><a href="pdf/prehled_sluzeb.pdf" target="_blank" rel="noopener">Přehled služeb</a><a href="pdf/sluzebni_texty.pdf" target="_blank" rel="noopener">Služební texty – kódy</a><button id="bPdfX">Zavřít</button></div></div>

@@ -219,6 +219,7 @@
       this.panelBox(95, 40, 705, 410, 'Menu 2');
       [['Nastavení simulace', ['goto', 'settings']], ['Služební text', ['goto', 'service_text']], ['Hlásič', ['goto', 'announcer']]].forEach((m, i) => this.btn([115, 95 + i * 78, 395, 160 + i * 78], m[0], { action: m[1] }));
       [['Vynechání zastávek', ['skipmode']], ['Noční zobrazení', ['night']], ['Verze prog. a dat', ['goto', 'version']]].forEach((m, i) => this.btn([410, 95 + i * 78, 690, 160 + i * 78], m[0], { action: m[1] }));
+      this.btn([410, 95 + 3 * 78, 690, 160 + 3 * 78], 'PDF', { action: ['pdf'] });
       this.escBtn([115, 95 + 3 * 78, 395, 160 + 3 * 78]);
     }
     settings() {
@@ -379,6 +380,7 @@
       else if (k === 'open') { if (e.driver) this.flash('Odpočet je již otevřen'); else if (e.autoLogin && this.lastDrv()) { this.login(e.evc, this.lastDrv()); } else this.go('login'); }
       else if (k === 'step') { if (e.skipmode) e.step(a[1]); }
       else if (k === 'announce') { this.audio.unlock(); e.manualAnnounce(); }
+      else if (k === 'pdf') { if (window.APEX_PDF) window.APEX_PDF(); }
       else if (k === 'night') { this.night = !this.night; try { localStorage.setItem('apex_night', this.night ? '1' : '0'); } catch (x) {} this.screen = 'main'; }
       else if (k === 'skipmode') { e.skipmode = true; this.screen = 'main'; }
       else if (k === 'skipoff') e.skipmode = false;
