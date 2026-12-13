@@ -23,7 +23,10 @@
         const dry = c.createGain(); dry.gain.value = 1; src.connect(dry); dry.connect(c.destination);
         if (this.echo) [[0.17, 0.30], [0.34, 0.16]].forEach(([t, g]) => { const d = c.createDelay(1); d.delayTime.value = t; const gn = c.createGain(); gn.gain.value = g; src.connect(d); d.connect(gn); gn.connect(c.destination); });
         src.start(); this.cur = src;
-      } catch (e) {}
+      } catch (e) {
+        // záloha: když prohlížeč nedokáže mp3 dekódovat přes WebAudio, přehraje se běžným přehrávačem
+        try { if (this.el) this.el.pause(); this.el = new window.Audio(this.base + file); this.el.play().catch(() => {}); } catch (x) {}
+      }
     }
     async startRing() {
       this.unlock(); if (!this.ctx || this.ringSrc) return;

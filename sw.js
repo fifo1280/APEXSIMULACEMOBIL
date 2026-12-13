@@ -1,4 +1,4 @@
-const V = 'apex-mobil-v4';
+const V = 'apex-mobil-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'js/engine.js', 'js/audio.js', 'web/menu.html', 'web/sluzby.html', 'web/nastaveni.html', 'web/napoveda.html', 'web/ui.css', 'web/theme.js', 'js/config.js', 'js/users.js', 'js/ui.js', 'js/app.js', 'data/data.json', 'data/audio.json', 'data/budik.mp3', 'pdf/prehled_sluzeb.pdf', 'pdf/sluzebni_texty.pdf',
   'panel/panel.html', 'panel/panel2.html', 'panel/state.js', 'fonts/LiberationSans-Regular.ttf', 'fonts/LiberationSans-Bold.ttf', 'fonts/LiberationSerif-Regular.ttf', 'fonts/LiberationSerif-Bold.ttf',
   'fonts/lmsans10-regular.otf', 'fonts/lmsans10-bold.otf', 'img/dpml_mark.png', 'img/logo.png', 'img/panel_foto.jpg', 'img/panel_ad.jpg', 'img/icon-192.png', 'img/icon-512.png'];
