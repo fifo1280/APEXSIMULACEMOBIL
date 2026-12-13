@@ -121,7 +121,7 @@
       if (t >= st[st.length - 1].arr) this.enterEnd(st[st.length - 1].arr, true);
     }
     enterWait(i, t, quiet) { this.i = i; this.phase = 'wait'; this.tArrived = t; this.pzDone = false; this.annOff = 0; if (!quiet) this.announceHere(); }
-    enterEnd(t, quiet) { this.i = this.stops.length - 1; this.phase = 'end'; this.tArrived = t; if (!quiet) this.announceHere(); }
+    enterEnd(t, quiet) { this.endSw = null; this.i = this.stops.length - 1; this.phase = 'end'; this.tArrived = t; if (!quiet) this.announceHere(); }
     nextIdx(i) { let j = i + 1; while (j < this.stops.length - 1 && this.skipped.has(j)) j++; return j; }
     prevIdx(i) { let j = i - 1; while (j > 0 && this.skipped.has(j)) j--; return Math.max(j, 0); }
     dcase(n) { return this.destUpper ? n.toUpperCase() : n; }
@@ -192,7 +192,7 @@
       }
       if (!this.stops.length || this.phase === 'idle' || this.phase === 'done') return;
       if (this.auto) {
-        if (this.phase === 'end') { this.announceHere(); this.curAnnounced = true; return; }
+        if (this.phase === 'end') { this.announceHere(); this.curAnnounced = true; this.endSw = Date.now() + (this.ann.cur.dur + 3) * 1000; return; }
         if (this.phase === 'run') { if (this.pzDone) this.forceArrive(); else this.announceNext(); this.pz_at = null; return; }
         if (!this.curAnnounced) { this.announceHere(); this.curAnnounced = true; this.pz_at = Date.now() + (this.ann.cur.dur + 10) * 1000; }
         else if (!this.pzDone) { this.pz_at = null; this.announceNext(); }
@@ -263,7 +263,8 @@
           if (t >= due) this.depart(t);
         } else if (this.phase === 'run') { if (t >= this.tArrNext) this.arrive(t); }
         else if (this.phase === 'end') {
-          if (t >= this.tArrived + 45) {
+          if (this.endSw && Date.now() >= this.endSw) { this.endSw = null; this.nextTrip(t); }
+          else if (t >= this.tArrived + 45) {
             if (this.manipAfterTrip()) this.nextTrip(t);
             else if (this.ti + 1 < this.duty.length && t >= this.duty[this.ti + 1].stops[0].dep - 600) this.nextTrip(t);
           }
