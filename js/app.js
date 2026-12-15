@@ -38,7 +38,27 @@
   function openPanel(n) { openUrl('panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'); }
   function closePanel() { layer.hidden = true; $('bAnn').hidden = true; $('bClose').hidden = true; fr.src = 'about:blank'; }
   $('bClose').onclick = closePanel; $('bMenu').onclick = () => openUrl('web/menu.html');
-  $('bAnn').onclick = () => { audio.unlock(); disp.act(['announce']); };
+  // plovoucí tlačítko Vyhlásit: jde přetáhnout, poloha se pamatuje
+  (function () {
+    const b = $('bAnn'); let pos0 = null; try { pos0 = JSON.parse(localStorage.getItem('apex_annpos')); } catch (e) {}
+    const root = $('root');
+    const toRoot = ev => window.APEX_ROT ? [ev.clientY, window.innerWidth - ev.clientX] : [ev.clientX, ev.clientY];
+    function place(x, y) {
+      const W = root.clientWidth, H = root.clientHeight, w = b.offsetWidth || 130, h = b.offsetHeight || 46;
+      x = Math.max(6, Math.min(W - w - 6, x)); y = Math.max(6, Math.min(H - h - 6, y));
+      b.style.left = x + 'px'; b.style.top = y + 'px'; return [x, y];
+    }
+    function home() { const W = root.clientWidth, H = root.clientHeight, w = b.offsetWidth || 130, h = b.offsetHeight || 46; if (pos0 && pos0.fx != null) place(pos0.fx * W - w / 2, pos0.fy * H - h / 2); else place(W - w - 14, H - h - 14); }
+    let drag = null;
+    b.addEventListener('pointerdown', ev => { const [x, y] = toRoot(ev); drag = { x, y, l: b.offsetLeft, t: b.offsetTop, moved: false }; b.setPointerCapture(ev.pointerId); });
+    b.addEventListener('pointermove', ev => { if (!drag) return; const [x, y] = toRoot(ev); if (Math.abs(x - drag.x) + Math.abs(y - drag.y) > 8) { drag.moved = true; b.classList.add('drag'); } if (drag.moved) place(drag.l + x - drag.x, drag.t + y - drag.y); });
+    const end = ev => { if (!drag) return; const d = drag; drag = null; b.classList.remove('drag');
+      if (d.moved) { const W = root.clientWidth, H = root.clientHeight; pos0 = { fx: (b.offsetLeft + b.offsetWidth / 2) / W, fy: (b.offsetTop + b.offsetHeight / 2) / H }; try { localStorage.setItem('apex_annpos', JSON.stringify(pos0)); } catch (e) {} }
+      else if (ev.type === 'pointerup') { audio.unlock(); disp.act(['announce']); } };
+    b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+    window.addEventListener('apexlay', home); window.addEventListener('resize', home); b.addEventListener('transitionend', home);
+    new MutationObserver(home).observe(b, { attributes: true, attributeFilter: ['hidden'] }); home();
+  })();
   window.APEX_PDF = () => openUrl('web/menu.html');
   $('bFs').onclick = () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen || el.webkitRequestFullscreen).call(el)).catch(() => {}); };
   let bc = null; try { bc = new BroadcastChannel('apex_state'); } catch (e) {}

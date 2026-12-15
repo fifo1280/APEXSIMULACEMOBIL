@@ -29,9 +29,13 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
 #panelLayer[hidden],#bAnn[hidden],#bClose[hidden]{display:none}
 #panelFrame{position:absolute;inset:0;width:100%;height:100%;border:0}
 #bClose{position:absolute;z-index:20;right:10px;top:10px;font:600 14px system-ui,sans-serif;color:#e8e8e6;background:#2b2d31cc;border:1px solid #3a3d42;border-radius:10px;padding:10px 14px}
-#bAnn{position:absolute;z-index:20;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;font:700 15px system-ui,sans-serif;color:#0b3d0b;background:#1edc28;border:2px solid #fff;border-radius:999px;padding:12px 18px;box-shadow:0 2px 10px #0009}
-#bAnn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#bAnn:active{background:#fff}
+#bAnn{position:absolute;z-index:20;left:0;top:0;display:flex;align-items:center;gap:8px;font:700 15px system-ui,sans-serif;color:#06320a;background:linear-gradient(#3cee46,#17b524);border:2px solid #ffffffd9;border-radius:999px;padding:10px 18px 10px 12px;box-shadow:0 4px 14px #000a;touch-action:none;opacity:.92}
+#bAnn .g{width:6px;height:24px;border-radius:3px;background:repeating-linear-gradient(#06320a66 0 3px,transparent 3px 6px);opacity:.7}
+#bAnn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bAnn:active,#bAnn.drag{background:#fff;opacity:1}
+#app.port{flex-direction:column}
+#app.port #bar{flex-direction:row;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#bLock.on{background:#1b4d22;border-color:#2c8a3a}
 </style>
 </head>
 <body>
@@ -40,24 +44,34 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
   <div id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
   <div id="bar">
     <button id="bMenu" aria-label="Nabídka"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Nabídka</button>
+    <button id="bLock" aria-label="Zámek otáčení"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="lockP" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockT">Otáčení</span></button>
     <button id="bFs" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Celá obr.</button>
   </div>
 </div>
 <div id="panelLayer" hidden><iframe id="panelFrame" src="about:blank"></iframe></div>
 <button id="bClose" hidden>Zavřít</button>
-<button id="bAnn" hidden><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Vyhlásit</button>
+<button id="bAnn" hidden><span class="g"></span><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Vyhlásit</button>
 <div id="loading">Načítám jízdní řády…</div>
 </div>
 <script>
-// otočení celé aplikace na šířku, i když je telefon na výšku
+// otočení celé aplikace na šířku (zámek zapnutý) nebo podle telefonu (odemčeno)
 (function () {
+  function locked() { try { return localStorage.getItem('apex_rotlock') !== '0'; } catch (e) { return true; } }
   function lay() {
-    var r = document.getElementById('root'), w = window.innerWidth, h = window.innerHeight;
-    if (h > w) { r.style.width = h + 'px'; r.style.height = w + 'px'; r.style.left = w + 'px'; r.style.transform = 'rotate(90deg)'; window.APEX_ROT = true; }
+    var r = document.getElementById('root'), app = document.getElementById('app'), w = window.innerWidth, h = window.innerHeight, L = locked();
+    if (h > w && L) { r.style.width = h + 'px'; r.style.height = w + 'px'; r.style.left = w + 'px'; r.style.transform = 'rotate(90deg)'; window.APEX_ROT = true; }
     else { r.style.width = w + 'px'; r.style.height = h + 'px'; r.style.left = '0'; r.style.transform = 'none'; window.APEX_ROT = false; }
+    app.className = (h > w && !L) ? 'port' : '';
+    var b = document.getElementById('bLock'); if (b) { b.classList.toggle('on', L); document.getElementById('lockT').textContent = L ? 'Zamčeno' : 'Odemčeno'; document.getElementById('lockP').setAttribute('d', L ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-2'); }
+    try { if (screen.orientation) { if (L) screen.orientation.lock('landscape').catch(function () {}); else screen.orientation.unlock(); } } catch (e) {}
+    window.dispatchEvent(new Event('apexlay'));
   }
-  window.addEventListener('resize', lay); window.addEventListener('orientationchange', lay); lay();
-  try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {}
+  window.APEX_LAY = lay;
+  window.APEX_SETLOCK = function (v) { try { localStorage.setItem('apex_rotlock', v ? '1' : '0'); } catch (e) {} lay(); };
+  window.APEX_LOCKED = locked;
+  window.addEventListener('resize', lay); window.addEventListener('orientationchange', lay);
+  document.addEventListener('DOMContentLoaded', function () { document.getElementById('bLock').onclick = function () { APEX_SETLOCK(!locked()); }; lay(); });
+  lay();
 })();
 </script>
 <script src="js/config.js"></script><script src="js/users.js"></script><script src="js/engine.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/app.js"></script>
