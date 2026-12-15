@@ -211,9 +211,8 @@
     }
     menu2() {
       this.panelBox(95, 40, 705, 410, 'Menu 2');
-      [['Nastavení simulace', ['goto', 'settings']], ['Služební text', ['goto', 'service_text']], ['Hlásič', ['goto', 'announcer']]].forEach((m, i) => this.btn([115, 95 + i * 78, 395, 160 + i * 78], m[0], { action: m[1] }));
-      [['Vynechání zastávek', ['skipmode']], ['Noční zobrazení', ['night']], ['Verze prog. a dat', ['goto', 'version']]].forEach((m, i) => this.btn([410, 95 + i * 78, 690, 160 + i * 78], m[0], { action: m[1] }));
-      this.btn([410, 95 + 3 * 78, 690, 160 + 3 * 78], 'PDF', { action: ['pdf'] });
+      [['Verze prog. a dat', ['goto', 'version']], ['Služební text', ['goto', 'service_text']], ['Hlásič', ['goto', 'announcer']]].forEach((m, i) => this.btn([115, 95 + i * 78, 395, 160 + i * 78], m[0], { action: m[1], size: 24 }));
+      [['Vynechání zastávek', ['skipmode']], ['Noční zobrazení', ['night']], ['Nastavení jasu', ['goto', 'bright']]].forEach((m, i) => this.btn([410, 95 + i * 78, 690, 160 + i * 78], m[0], { action: m[1], size: 24 }));
       this.escBtn([115, 95 + 3 * 78, 395, 160 + 3 * 78]);
     }
     settings() {
@@ -224,8 +223,8 @@
       this.escBtn([115, 92 + 4 * 62, 395, 144 + 4 * 62]);
     }
     popup(title, lines) {
-      this.rect(95, 60, 705, 400, [180, 180, 178], [90, 90, 90], 3); this.text(title, 400, 86, { size: 26, fill: [30, 30, 30], align: 'center' });
-      lines.forEach((l, i) => this.text(l, 120, 140 + i * 38, { size: 20, fill: [30, 30, 30] }));
+      this.rect(95, 60, 705, 400, [180, 180, 178], [90, 90, 90], 3); this.text(title, 400, 83, { size: 26, fill: [30, 30, 30], align: 'center' });
+      lines.forEach((l, i) => this.text(l, 120, 146 + i * 32, { size: 21, fill: [30, 30, 30] }));
       this.escBtn([115, 335, 330, 390]);
     }
     header(title, bg, icon) {
@@ -233,25 +232,43 @@
       this.text(title, 410, 38, { size: 26, fill: [40, 40, 44], align: 'center' });
       this.btn([560, 6, 790, 74], 'esc', { fill: YELLOW, fg: [170, 80, 10], action: ['esc'], icon: 'door', size: 24 });
     }
+    phoneIcon(x, y) {
+      this.cx = 'amber'; const k = [22, 22, 24];
+      this.poly([[x + 2, y + 44], [x + 50, y + 44], [x + 42, y + 24], [x + 10, y + 24]], k); this.rrect(x, y + 40, x + 52, y + 50, 3, k);
+      this.ellipse(x + 15, y + 24, x + 37, y + 44, [245, 245, 245]);
+      for (let n = 0; n < 8; n++) { const a = n * Math.PI / 4, px = x + 26 + 6.5 * Math.cos(a), py = y + 34 + 6.5 * Math.sin(a); this.ellipse(px - 1.4, py - 1.4, px + 1.4, py + 1.4, k); }
+      this.ellipse(x + 24, y + 32, x + 28, y + 36, k); this.rrect(x - 2, y + 6, x + 54, y + 17, 6, k); this.rrect(x - 2, y + 6, x + 8, y + 24, 4, k); this.rrect(x + 44, y + 6, x + 54, y + 24, 4, k); this.cx = null;
+    }
     phone() {
-      this.header('Telefonní seznam', [110, 114, 112]);
+      this.header('Telefonní seznam', [110, 114, 112]); this.phoneIcon(62, 14);
+      this.btn([710, 92, 790, 330], '', { fill: [235, 240, 245] }); this.btn([710, 340, 790, 430], '', { fill: [150, 154, 152] }); this.chev([710, 340, 790, 430], 'd');
+      this.btn([710, 92, 790, 150], '', { fill: [150, 154, 152] }); this.chev([710, 92, 790, 150], 'u');
+      this.phoneBody();
+    }
+    phoneBody() {
+
       this.rect(14, 92, 700, 430, [112, 116, 114], [70, 70, 70], 1);
       PHONES.forEach((t, i) => this.text(t, 50, 118 + i * 46, { size: 30, fill: [250, 250, 250] }));
     }
     announcer() {
       this.rect(60, 40, 740, 420, [95, 99, 97], [60, 60, 60], 3);
-      this.text('Nastavení hlásiče', 400, 77, { size: 30, fill: [230, 230, 228], align: 'center' });
+      this.text('Nastavení hlásiče', 400, 62 + 16, { size: 30, fill: [230, 230, 228], align: 'center' });
       ['den', 'noc', 'mic'].forEach((nm, i) => {
         const sel = this.annMode === nm, x0 = 160 + i * 180, fg = sel ? [30, 90, 30] : [150, 120, 20];
         this.btn([x0, 130, x0 + 140, 270], '', { fill: sel ? GREEN : YELLOW, action: ['ann', nm] });
         this.text(nm, x0 + 70, 252, { size: 26, fill: fg, align: 'center' });
         const cx = x0 + 70, cy = 180, k = [28, 28, 28]; this.cx = 'dim';
         if (nm === 'den') { this.ellipse(cx - 13, cy - 13, cx + 13, cy + 13, null, k, 2.2); for (let a = 0; a < 360; a += 24) { const ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180); this.line(cx + 17 * ca, cy + 17 * sa, cx + 27 * ca, cy + 27 * sa, k, 1.8); } }
-        else if (nm === 'noc') { const c = this.ctx; c.save(); c.beginPath(); c.arc(cx - 4, cy, 23, 0, 7); c.arc(cx + 9, cy - 4, 20, 0, 7, true); c.fillStyle = this.col([250, 250, 248]); c.fill('evenodd'); c.restore(); }
-        else { this.rrect(cx - 7, cy - 28, cx + 7, cy + 2, 7, k); this.line(cx, cy + 14, cx, cy + 22, k, 2.4); this.line(cx - 9, cy + 23, cx + 9, cy + 23, k, 2.4); this.ctx.beginPath(); this.ctx.arc(cx, cy, 14, 0, Math.PI); this.ctx.strokeStyle = this.col(k); this.ctx.lineWidth = 2.4; this.ctx.stroke(); }
+        else if (nm === 'noc') {
+          const R1 = 23, c1 = [cx - 4, cy], c2 = [cx + 9, cy - 4], R2 = 20, o = [], inn = [];
+          for (let n = 0; n <= 360; n += 3) { const px = c1[0] + R1 * Math.cos(n * Math.PI / 180), py = c1[1] + R1 * Math.sin(n * Math.PI / 180); if ((px - c2[0]) ** 2 + (py - c2[1]) ** 2 >= R2 * R2) o.push([px, py]); else o.push(null); }
+          for (let n = 0; n <= 360; n += 3) { const px = c2[0] + R2 * Math.cos(n * Math.PI / 180), py = c2[1] + R2 * Math.sin(n * Math.PI / 180); if ((px - c1[0]) ** 2 + (py - c1[1]) ** 2 < R1 * R1) inn.push([px, py]); else inn.push(null); }
+          const run = l => { const n = l.length; let st = l.findIndex(q => q === null); if (st < 0) st = 0; const out = []; for (let q = 0; q < n; q++) { const v = l[(st + q) % n]; if (v) out.push(v); } return out; };
+          const poly = run(o).concat(run(inn).reverse()); if (poly.length > 3) this.poly(poly, [250, 250, 248]);
+        } else { this.rrect(cx - 7, cy - 28, cx + 7, cy + 2, 7, k); const c = this.ctx; c.beginPath(); c.arc(cx, cy - 2, 14, 0, Math.PI); c.strokeStyle = this.col(k); c.lineWidth = 2.4; c.stroke(); this.line(cx, cy + 12, cx, cy + 22, k, 2.4); this.line(cx - 9, cy + 23, cx + 9, cy + 23, k, 2.4); }
         this.cx = null;
       });
-      this.escBtn([115, 335, 330, 390]);
+      this.escBtn([80, 300, 260, 380]);
     }
     skip() {
       this.header('Vynechání zastávek'); const st = this.e.stops.map(s => s.name);
@@ -305,7 +322,7 @@
         const x = 24 + this.tw(txt.slice(0, cp), 34), ch = txt.slice(cp, cp + 1) || ' ', cw = this.tw(ch, 34);
         this.rect(x, ytop + 8, x + Math.max(cw, 14), ytop + 52, [10, 10, 20]); this.text(ch, x, ytop + 31, { size: 34, fill: [250, 250, 250] });
         this.buttons.push([[14, 82, 200, 142], ['field', 0]]); this.buttons.push([[14, 198, 200, 258], ['field', 1]]);
-        this.text('Tram 001–099, bus 101–699', 14, 290, { size: 13, fill: fg });
+        
       } else {
         this.text('hod', 22, 77, sm()); this.text('min', 86, 77, sm());
         for (let i = 0; i < 2; i++) { const x0 = 18 + i * 66, r = [x0, 92, x0 + 58, 150]; this.field(r, this.abuf[i] ? this.abuf[i].padEnd(2, '_') : '', 34, { align: 'center' }); if (this.asel === i) this.rect(x0, 148, x0 + 58, 154, [20, 20, 220]); this.buttons.push([r, ['afield', i]]); }
@@ -346,11 +363,17 @@
       if (c.waves) { this.seg([[cx - R * 1.32, cy - R * .5], [cx - R * 1.5, cy - R * .2]], rim, lw * .8); this.seg([[cx + R * 1.32, cy - R * .5], [cx + R * 1.5, cy - R * .2]], rim, lw * .8); }
     }
     ringOverlay() {
-      const bg = [255, 214, 30], x0 = 250, y0 = 160, x1 = 550, y1 = 290, e = this.e;
-      this.rect(x0 + 5, y0 + 6, x1 + 5, y1 + 6, [60, 60, 58]); this.rect(x0, y0, x1, y1, bg, [30, 30, 30], 4);
-      const k = [30, 30, 30]; this.alarmIcon(x0 + 62, y0 + 62, 32, { body: [215, 35, 35], rim: k, face: [255, 255, 245], bell: [240, 190, 20] });
-      this.text(e.ring.title, x0 + 112, y0 + 60, { size: 28, bold: true, fill: k });
-      this.text('Klepnutím potvrdíte', x0 + 112, y0 + 95, { size: 16, fill: k });
+      const bg = [255, 214, 30], x0 = 250, y0 = 160, x1 = 550, y1 = 290, e = this.e, k = [30, 30, 30];
+      this.rect(x0 + 5, y0 + 6, x1 + 5, y1 + 6, [60, 60, 58]); this.rect(x0, y0, x1, y1, bg, k, 4);
+      const cx = x0 + 60, cy = y0 + 58, r = 30;
+      for (const sx of [-1, 1]) { const bx = cx + sx * .72 * r, by = cy - .82 * r, br = .36 * r; this.ellipse(bx - br, by - br, bx + br, by + br, [200, 30, 30], k, 2); }
+      this.line(cx - .7 * r, cy + .9 * r, cx - .95 * r, cy + 1.3 * r, k, 4); this.line(cx + .7 * r, cy + .9 * r, cx + .95 * r, cy + 1.3 * r, k, 4);
+      this.ellipse(cx - r, cy - r, cx + r, cy + r, [215, 35, 35], k, 3); this.ellipse(cx - .8 * r, cy - .8 * r, cx + .8 * r, cy + .8 * r, [255, 255, 245], k, 2);
+      for (let n = 0; n < 12; n++) { const a_ = n * Math.PI / 6; this.line(cx + .62 * r * Math.sin(a_), cy - .62 * r * Math.cos(a_), cx + .72 * r * Math.sin(a_), cy - .72 * r * Math.cos(a_), k, 2); }
+      this.line(cx, cy, cx, cy - .5 * r, k, 3); this.line(cx, cy, cx + .36 * r, cy + .16 * r, k, 3); this.ellipse(cx - 3, cy - 3, cx + 3, cy + 3, k);
+      let size = 22; const t = e.ring.title, maxw = x1 - (x0 + 118) - 14;
+      while (size > 14 && this.tw(t, size, true) > maxw) size--;
+      this.text(t, x0 + 118, (y0 + y1) / 2, { size, bold: true, fill: k });
     }
     render() {
       const c = this.ctx; this.buttons = []; this.cx = null;
@@ -365,7 +388,7 @@
       else if (s === 'evcset') this.numpad('Evidenční číslo vozu', [86, 90, 88], 'evc');
       else if (s === 'service_text') this.numpad('Služební text', LIGHT, 'stext');
       else if (s === 'phone') this.phone(); else if (s === 'announcer') this.announcer(); else if (s === 'skip') this.skip(); else if (s === 'bright') this.bright();
-      else if (s === 'version') this.popup('Verze prog. a dat', ['APEX – simulace palubního počítače (mobilní verze)', 'Autor: fifo1280', 'Neoficiální fanouškovský projekt,', 'bez vazby na DPMLJ ani APEX.', 'Data JŘ: DPMLJ (GTFS) · hlášení: nahrávky DPMLJ']);
+      else if (s === 'version') this.popup('Verze prog. a dat', ['APEX – simulace palubního počítače', 'Autor: fifo1280', 'Neoficiální fanouškovský projekt, bez vazby na', 'DPMLJ ani APEX.', 'Data JŘ: DPMLJ (GTFS)', 'Hlášení: nahrávky DPMLJ']);
       if (this.msg && Date.now() < this.msgUntil) {
         c.font = this.font(24, true); const w = Math.min(760, c.measureText(this.msg).width + 40);
         this.rect(400 - w / 2, 200, 400 + w / 2, 250, [255, 232, 120], [30, 30, 30], 3); this.text(this.msg, 400, 225, { size: 24, bold: true, fill: [30, 30, 30], align: 'center' });

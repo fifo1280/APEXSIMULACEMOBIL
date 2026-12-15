@@ -10,9 +10,10 @@
   <a class="c" href="#" data-open="web/sluzby.html"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Hledání spojů a odjezdů (F4)</b><span class="d2">Odjezdy ze zastávky, služba, synchronizace času s APEXem</span></span></a>
   <a class="c" href="#" data-open="web/nastaveni.html"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Nastavení simulace (F3)</b><span class="d2">Čas, automatické přihlášení, ev. číslo, ozvěna, noc, jas, řidiči</span></span></a>
   <a class="c" href="#" data-open="web/napoveda.html"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Nápověda a diagnostika (F1, F10)</b><span class="d2">Ovládání, přehled funkcí a stav simulace</span></span></a>
+  <a class="c" href="#" id="apxset"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Nastavení na displeji APEX</b><span class="d2">Čas simulace, automatické přihlášení, ev. číslo, ozvěna (jako F3)</span></span></a>
   <h2>PDF</h2>
   <a class="c" target="_blank" rel="noopener" href="../pdf/prehled_sluzeb.pdf"><span class="tx"><b>Přehled služeb (F5)</b><span class="d2">Všechny služby a jejich spoje</span></span></a>
   <a class="c" target="_blank" rel="noopener" href="../pdf/sluzebni_texty.pdf"><span class="tx"><b>Služební texty – kódy (F6)</b><span class="d2">Kódy zvláštních textů a zastávek</span></span></a>
 </main>
-<script>document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();top.APEX_OPEN(a.dataset.open)})</script>
+<script>document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();top.APEX_OPEN(a.dataset.open)})document.getElementById('apxset').onclick=e=>{e.preventDefault();top.APEX_DISPLAY.screen='settings';top.APEX_CLOSE()}</script>
 </body></html>
