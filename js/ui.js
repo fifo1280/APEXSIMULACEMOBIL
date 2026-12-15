@@ -137,10 +137,12 @@
       if (action) this.buttons.push([rect, action]);
     }
     menuIcon(ix, iy, fg) {
+      this.cx = 'raw';
       this.rect(ix, iy + 2, ix + 38, iy + 32, [246, 248, 250], [176, 184, 196], 1.6);
       this.rect(ix + 1, iy + 3, ix + 37, iy + 9, [198, 208, 224]);
       this.line(ix + 3, iy + 12, ix + 30, iy + 12, [220, 226, 234], 1);
       this.poly([[ix + 25, iy + 36], [ix + 33, iy + 36], [ix + 33, iy + 29], [ix + 37, iy + 29], [ix + 29, iy + 20], [ix + 21, iy + 29], [ix + 25, iy + 29]], [110, 200, 60]);
+      this.cx = null;
     }
     speaker(ix, cy, fg) {
       const W_ = 35, H_ = 41, ox = ix + 1, oy = cy - H_ / 2, P = (u, v) => [ox + u * W_, oy + v * H_];
