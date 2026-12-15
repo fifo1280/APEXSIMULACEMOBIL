@@ -15,8 +15,7 @@
   // ---------- velikost plátna
   function fit() {
     const wrap = $('stage'), bw = wrap.clientWidth, bh = wrap.clientHeight;
-    const rot = bh > bw; cv.classList.toggle('rot', rot); window.APEX_ROT = rot;
-    const s = rot ? Math.min(bh / 800, bw / 450) : Math.min(bw / 800, bh / 450), cw = Math.floor(800 * s), ch = Math.floor(450 * s), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const s = Math.min(bw / 800, bh / 450), cw = Math.floor(800 * s), ch = Math.floor(450 * s), dpr = Math.min(window.devicePixelRatio || 1, 3);
     cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
     cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
     disp.ctx.setTransform(cv.width / 800, 0, 0, cv.height / 450, 0, 0); disp.dirty = true;
@@ -38,9 +37,9 @@
   window.APEX_OPEN = openUrl; window.APEX_CLOSE = () => closePanel(); window.APEX_AUDIO = audio;
   function openPanel(n) { openUrl('panel/' + (n === 2 ? 'panel2' : 'panel') + '.html'); }
   function closePanel() { layer.hidden = true; $('bAnn').hidden = true; $('bClose').hidden = true; fr.src = 'about:blank'; }
-  $('bP1').onclick = () => openPanel(1); $('bP2').onclick = () => openPanel(2); $('bClose').onclick = closePanel; $('bMenu').onclick = () => openUrl('web/menu.html');
+  $('bClose').onclick = closePanel; $('bMenu').onclick = () => openUrl('web/menu.html');
   $('bAnn').onclick = () => { audio.unlock(); disp.act(['announce']); };
-  window.APEX_PDF = () => openUrl('web/menu.html'); $('bPdfX').onclick = () => { $('pdfLayer').hidden = true; };
+  window.APEX_PDF = () => openUrl('web/menu.html');
   $('bFs').onclick = () => { const el = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen || el.webkitRequestFullscreen).call(el)).catch(() => {}); };
   let bc = null; try { bc = new BroadcastChannel('apex_state'); } catch (e) {}
   // ---------- wake lock

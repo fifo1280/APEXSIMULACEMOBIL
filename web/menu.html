@@ -1,19 +1,43 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><title>Nabídka</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="ui.css"><script src="theme.js"></script></head>
-<body><header><div class="in"><span class="logo"></span><div><h1>Nabídka</h1><p>Panely, hledání spojů, nastavení, PDF a nápověda.</p></div></div></header>
-<main>
-  <h2>Panely</h2>
-  <a class="c" href="#" data-open="panel/panel.html"><img class="pv" src="img/prev_panel1.jpg" alt=""><span class="tx"><b>Vnitřní panel 1</b><span class="d2">Šedý informační panel (linka, zastávky, čas)</span></span></a>
-  <a class="c" href="#" data-open="panel/panel2.html"><img class="pv" src="img/prev_panel2.jpg" alt=""><span class="tx"><b>Vnitřní panel 2</b><span class="d2">Zelený panel APEX VIS-01 (linka, příští zastávka a konečná)</span></span></a>
-  <h2>Stránky</h2>
-  <a class="c" href="#" data-open="web/sluzby.html"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Hledání spojů a odjezdů (F4)</b><span class="d2">Odjezdy ze zastávky, služba, synchronizace času s APEXem</span></span></a>
-  <a class="c" href="#" data-open="web/nastaveni.html"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Nastavení simulace (F3)</b><span class="d2">Čas, automatické přihlášení, ev. číslo, ozvěna, noc, jas, řidiči</span></span></a>
-  <a class="c" href="#" data-open="web/napoveda.html"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Nápověda a diagnostika (F1, F10)</b><span class="d2">Ovládání, přehled funkcí a stav simulace</span></span></a>
-  <a class="c" href="#" id="apxset"><img class="pv" src="img/prev_apex.jpg" alt=""><span class="tx"><b>Nastavení na displeji APEX</b><span class="d2">Čas simulace, automatické přihlášení, ev. číslo, ozvěna (jako F3)</span></span></a>
-  <h2>PDF</h2>
-  <a class="c" target="_blank" rel="noopener" href="../pdf/prehled_sluzeb.pdf"><span class="tx"><b>Přehled služeb (F5)</b><span class="d2">Všechny služby a jejich spoje</span></span></a>
-  <a class="c" target="_blank" rel="noopener" href="../pdf/sluzebni_texty.pdf"><span class="tx"><b>Služební texty – kódy (F6)</b><span class="d2">Kódy zvláštních textů a zastávek</span></span></a>
-</main>
-<script>document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();top.APEX_OPEN(a.dataset.open)})document.getElementById('apxset').onclick=e=>{e.preventDefault();top.APEX_DISPLAY.screen='settings';top.APEX_CLOSE()}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="ui.css"><script src="theme.js"></script>
+<style>
+body{user-select:none;-webkit-user-select:none}
+header .in{padding-top:8px;padding-bottom:8px}header h1{font-size:20px}header p{display:none}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 24px}
+h2.g{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 2px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.t{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;background:var(--surface);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);border:0;font:inherit;min-height:112px;cursor:pointer}
+.t:active{background:var(--surface2)}
+.t .ic{width:42px;height:42px;border-radius:11px;background:var(--acc-soft);color:var(--acc-h);display:flex;align-items:center;justify-content:center}
+.t .ic.g{background:#dff3e4;color:#0a6b1c}.t .ic.r{background:#fbe3e0;color:#c8281e}
+.t svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t b{font-size:15px;line-height:1.2}.t span.s{font-size:12px;color:var(--mut);line-height:1.25}
+:root[data-theme=dark] .t .ic.g{background:#12301a;color:#6fd68a}:root[data-theme=dark] .t .ic.r{background:#3a1613;color:#f08a80}
+</style></head>
+<body>
+<header><div class="in"><span class="logo"></span><div><h1>Nabídka</h1></div></div></header>
+<div class="wrap">
+<h2 class="g">Panely</h2>
+<div class="grid">
+ <a class="t" href="#" data-open="panel/panel.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Vnitřní panel 1</b><span class="s">Šedý panel – linka, zastávky, čas</span></a>
+ <a class="t" href="#" data-open="panel/panel2.html"><span class="ic g"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Vnitřní panel 2</b><span class="s">Zelený panel s příští zastávkou</span></a>
+</div>
+<h2 class="g">Nástroje</h2>
+<div class="grid">
+ <a class="t" href="#" data-open="web/sluzby.html"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><b>Hledání spojů</b><span class="s">Odjezdy ze zastávky a služba</span></a>
+ <a class="t" href="#" data-open="web/nastaveni.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Nastavení</b><span class="s">Čas, přihlášení, ev. číslo, ozvěna, jas</span></a>
+ <a class="t" href="#" id="apxset"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10"/></svg></span><b>Nastavení na APEXu</b><span class="s">Totéž přímo na displeji</span></a>
+ <a class="t" href="#" data-open="web/napoveda.html"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h0"/></svg></span><b>Nápověda</b><span class="s">Ovládání a diagnostika</span></a>
+</div>
+<h2 class="g">PDF</h2>
+<div class="grid">
+ <a class="t" target="_blank" rel="noopener" href="../pdf/prehled_sluzeb.pdf"><span class="ic r"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><b>Přehled služeb</b><span class="s">Všechny služby a spoje</span></a>
+ <a class="t" target="_blank" rel="noopener" href="../pdf/sluzebni_texty.pdf"><span class="ic r"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><b>Služební texty</b><span class="s">Kódy textů a zastávek</span></a>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();top.APEX_OPEN(a.dataset.open)});
+document.getElementById('apxset').onclick=e=>{e.preventDefault();top.APEX_DISPLAY.screen='settings';top.APEX_CLOSE()};
+</script>
 </body></html>
