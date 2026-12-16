@@ -9,35 +9,33 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="APEX">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="icon" href="img/icon-192.png">
 <style>
-@font-face{font-family:DVSans;src:url(fonts/DejaVuSans.ttf);font-weight:400}
-@font-face{font-family:DVSans;src:url(fonts/DejaVuSans-Bold.ttf);font-weight:700}
+@font-face{font-family:LibSans;src:url(fonts/LiberationSans-Regular.ttf);font-weight:400}
+@font-face{font-family:LibSans;src:url(fonts/LiberationSans-Bold.ttf);font-weight:700}
 @font-face{font-family:LibSerif;src:url(fonts/LiberationSerif-Regular.ttf);font-weight:400}
 @font-face{font-family:LibSerif;src:url(fonts/LiberationSerif-Bold.ttf);font-weight:700}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 /* #root se na výšku otočí o 90° – celá aplikace je tak vždy "na šířku" a neskáče při otáčení telefonu */
 #root{position:fixed;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0}
-#app{position:absolute;inset:0;display:flex;flex-direction:row;background:#1c1d20}
+#app{position:absolute;inset:0;display:flex;flex-direction:row}
 #stage{flex:1;min-width:0;position:relative;overflow:hidden}
-#cv{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#8c8e8c;touch-action:none}
+#cv{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#8c8e8c;touch-action:none;border-radius:6px}
 #bar{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px}
-#bar .hw{width:58px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 10px system-ui,sans-serif;color:#e8e8e6;background:#2b2d31;border:1px solid #3a3d42;border-radius:12px;padding:0}
-#bar .hw svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#bar .hw:active{background:#3a3d42}
-#bLock.on{color:#ffb04a}
-#app.port{flex-direction:column}
-#app.port #bar{flex-direction:row;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#bar button{width:58px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 10px system-ui,sans-serif;color:#e8e8e6;background:#2b2d31;border:1px solid #3a3d42;border-radius:12px;padding:0}
+#bar button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar button:active{background:#3a3d42}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1c1d20;z-index:50}
 #panelLayer{position:absolute;inset:0;background:#000;z-index:10}
 #panelLayer[hidden],#bAnn[hidden],#bClose[hidden]{display:none}
 #panelFrame{position:absolute;inset:0;width:100%;height:100%;border:0}
-#bClose{position:absolute;z-index:20;right:10px;top:10px;display:flex;align-items:center;gap:8px;font:400 17px "DVSans",system-ui,sans-serif;color:#aa500a;background:linear-gradient(#f4ea30,#d9cf00);border:1px solid #6f6a00;border-radius:4px;padding:6px 16px 6px 8px;box-shadow:0 2px 0 #6a6b69,0 3px 8px #0008}
-#bClose svg{width:22px;height:26px}
-#bClose:active{background:#c9c000}
-#bAnn{position:absolute;z-index:20;left:0;top:0;display:flex;align-items:center;gap:8px;font:700 18px "DVSans",system-ui,sans-serif;color:#1e501e;background:#1edc28;border:4px solid #fff;outline:1px solid #ebebeb;border-radius:3px;padding:6px 16px 6px 6px;box-shadow:0 4px 14px #000a;touch-action:none}
-#bAnn .g{width:6px;height:28px;border-radius:2px;background:radial-gradient(circle,#1e501e88 1.2px,transparent 1.6px) 0 0/6px 5px}
-#bAnn svg{width:30px;height:34px}
-#bAnn:active,#bAnn.drag{background:#f6f6f4}
+#bClose{position:absolute;z-index:20;right:10px;top:10px;font:600 14px system-ui,sans-serif;color:#e8e8e6;background:#2b2d31cc;border:1px solid #3a3d42;border-radius:10px;padding:10px 14px}
+#bAnn{position:absolute;z-index:20;left:0;top:0;display:flex;align-items:center;gap:8px;font:700 15px system-ui,sans-serif;color:#06320a;background:linear-gradient(#3cee46,#17b524);border:2px solid #ffffffd9;border-radius:999px;padding:10px 18px 10px 12px;box-shadow:0 4px 14px #000a;touch-action:none;opacity:.92}
+#bAnn .g{width:6px;height:24px;border-radius:3px;background:repeating-linear-gradient(#06320a66 0 3px,transparent 3px 6px);opacity:.7}
+#bAnn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bAnn:active,#bAnn.drag{background:#fff;opacity:1}
+#app.port{flex-direction:column}
+#app.port #bar{flex-direction:row;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#bLock.on{background:#1b4d22;border-color:#2c8a3a}
 </style>
 </head>
 <body>
@@ -45,14 +43,14 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
 <div id="app">
   <div id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
   <div id="bar">
-    <button id="bMenu" class="hw" aria-label="Nabídka"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Nabídka</button>
-    <button id="bLock" class="hw" aria-label="Zámek otáčení"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="lockP" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockT">Otáčení</span></button>
-    <button id="bFs" class="hw" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Celá obr.</button>
+    <button id="bMenu" aria-label="Nabídka"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Nabídka</button>
+    <button id="bLock" aria-label="Zámek otáčení"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="lockP" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockT">Otáčení</span></button>
+    <button id="bFs" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Celá obr.</button>
   </div>
 </div>
 <div id="panelLayer" hidden><iframe id="panelFrame" src="about:blank"></iframe></div>
-<button id="bClose" hidden aria-label="Zavřít"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="16" height="38" fill="#c4c6c8" stroke="#96989a" stroke-width="2"/><path d="M2.4 3.2 12 6.4V37.6L2.4 36.8z" fill="#686a6c"/><path d="M37 20H15" stroke="#e82820" stroke-width="3.2"/><path d="M10.4 20 18.4 14V26z" fill="#e82820"/></svg>esc</button>
-<button id="bAnn" hidden><span class="g"></span><svg viewBox="-1 -3 46 48" fill="none" stroke="#1e501e" stroke-linecap="round" stroke-linejoin="round"><path d="M11.6 11.9H1V28.3H11.6" stroke-width="2.4"/><path d="M11.6 11V29.1" stroke-width="4.8"/><path d="M11.6 13.1 29.4.4M11.6 27.9 29.4 40.6" stroke-width="2.3"/><ellipse cx="30" cy="20.5" rx="6.3" ry="20.5" stroke-width="2.3"/><circle cx="26.5" cy="20.5" r="1.1" stroke-width="1.8"/><path d="M34.5 2.6 37.6-2M36.6 9.8 41.6 6.4M37 20.5H43M36.6 31.2 41.6 34.6M34.5 38.4 37.6 43" stroke-width="2.2"/></svg>Vyhlaš</button>
+<button id="bClose" hidden>Zavřít</button>
+<button id="bAnn" hidden><span class="g"></span><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Vyhlásit</button>
 <div id="loading">Načítám jízdní řády…</div>
 </div>
 <script>

@@ -1,42 +1,39 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><title>Nabídka</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="ui.css"><script src="theme.js"></script>
 <style>
-@font-face{font-family:DVSans;src:url(../fonts/DejaVuSans.ttf);font-weight:400}
-@font-face{font-family:DVSans;src:url(../fonts/DejaVuSans-Bold.ttf);font-weight:700}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;user-select:none;-webkit-user-select:none}
-/* vzhled okna Menu na APEXu: šedý panel, 3D šedá tlačítka, písmo DejaVu */
-body{background:#b0b2b0;font-family:DVSans,Verdana,sans-serif;color:#1e1e22;padding:10px}
-.win{max-width:1000px;margin:0 auto;padding:0 4px 16px}
-h1{margin:4px 130px 10px;text-align:center;font-weight:400;font-size:24px;color:#1e1e1e}
-.sec{font-size:13px;color:#2e3032;margin:10px 2px 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.b{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 12px;text-decoration:none;color:#1e1e22;border-radius:4px;border:1px solid #5a5a59;
- background:linear-gradient(#f5f5f3,#c8c8c6);box-shadow:inset 2px 2px 0 #f2f2f1,inset -2px -2px 0 #5a5a59,0 2px 0 #696b69;font-size:18px;line-height:1.15}
-.b:active{background:linear-gradient(#c8c8c6,#f0f0ee);box-shadow:inset 2px 2px 0 #5a5a59,inset -2px -2px 0 #f2f2f1}
-.b svg{flex:none;width:44px;height:38px}
-.b small{display:block;font-size:12px;color:#4a4c4e;margin-top:3px}
+body{user-select:none;-webkit-user-select:none}
+header .in{padding-top:8px;padding-bottom:8px}header h1{font-size:20px}header p{display:none}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 24px}
+h2.g{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 2px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.t{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;background:var(--surface);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);border:0;font:inherit;min-height:112px;cursor:pointer}
+.t:active{background:var(--surface2)}
+.t .ic{width:42px;height:42px;border-radius:11px;background:var(--acc-soft);color:var(--acc-h);display:flex;align-items:center;justify-content:center}
+.t .ic.g{background:#dff3e4;color:#0a6b1c}.t .ic.r{background:#fbe3e0;color:#c8281e}
+.t svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t b{font-size:15px;line-height:1.2}.t span.s{font-size:12px;color:var(--mut);line-height:1.25}
+:root[data-theme=dark] .t .ic.g{background:#12301a;color:#6fd68a}:root[data-theme=dark] .t .ic.r{background:#3a1613;color:#f08a80}
 </style></head>
 <body>
-<div class="win">
-<h1>Nabídka</h1>
-<div class="sec">Panely ve voze</div>
+<header><div class="in"><span class="logo"></span><div><h1>Nabídka</h1></div></div></header>
+<div class="wrap">
+<h2 class="g">Panely</h2>
 <div class="grid">
- <a class="b" href="#" data-open="panel/panel.html"><svg viewBox="0 0 44 38"><rect x="1" y="4" width="42" height="28" rx="2" fill="#2b2d31"/><rect x="3" y="6" width="38" height="24" fill="#5c5f63"/><rect x="5" y="9" width="8" height="7" fill="#f59a00"/><path d="M16 11h22M16 16h18M5 21h33M5 26h26" stroke="#fff" stroke-width="2.2"/><path d="M15 32v4h14v-4" fill="#2b2d31"/></svg><span>Vnitřní panel 1<small>šedý – linka a zastávky</small></span></a>
- <a class="b" href="#" data-open="panel/panel2.html"><svg viewBox="0 0 44 38"><rect x="1" y="4" width="42" height="28" rx="2" fill="#2b2d31"/><rect x="3" y="6" width="38" height="24" fill="#066406"/><rect x="18" y="8" width="11" height="11" rx="2" fill="#fff"/><path d="M21 13.5h5" stroke="#111" stroke-width="3"/><rect x="5" y="23" width="34" height="5" fill="#fff"/><path d="M15 32v4h14v-4" fill="#2b2d31"/></svg><span>Vnitřní panel 2<small>zelený – příští zastávka</small></span></a>
+ <a class="t" href="#" data-open="panel/panel.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Vnitřní panel 1</b><span class="s">Šedý panel – linka, zastávky, čas</span></a>
+ <a class="t" href="#" data-open="panel/panel2.html"><span class="ic g"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><b>Vnitřní panel 2</b><span class="s">Zelený panel s příští zastávkou</span></a>
 </div>
-<div class="sec">Nástroje</div>
+<h2 class="g">Nástroje</h2>
 <div class="grid">
- <a class="b" href="#" data-open="web/sluzby.html"><svg viewBox="0 0 44 38"><rect x="3" y="2" width="26" height="32" rx="2" fill="#fff" stroke="#6a6c6e" stroke-width="1.5"/><rect x="3" y="2" width="26" height="7" fill="#f59a00"/><path d="M7 14h14M7 19h10M7 24h12" stroke="#7a7c7e" stroke-width="2"/><circle cx="30" cy="24" r="8" fill="#e8f1fb" stroke="#1e4f8a" stroke-width="3"/><path d="m36 30 6 6" stroke="#1e4f8a" stroke-width="4" stroke-linecap="round"/></svg><span>Hledání spojů<small>odjezdy a služby</small></span></a>
- <a class="b" href="#" data-open="web/nastaveni.html"><svg viewBox="0 0 44 38"><g transform="translate(22 19)"><path d="M-3-17h6l1 4 4 2 4-2 4 4-2 4 2 4 4 1v6l-4 1-2 4 2 4-4 4-4-2-4 2-1 4h-6l-1-4-4-2-4 2-4-4 2-4-2-4-4-1v-6l4-1 2-4-2-4 4-4 4 2 4-2z" transform="scale(.92)" fill="#7d8186" stroke="#3e4144" stroke-width="1.5"/><circle r="6" fill="#d9dbdd" stroke="#3e4144" stroke-width="1.5"/></g></svg><span>Nastavení<small>čas, přihlášení, ozvěna</small></span></a>
- <a class="b" href="#" id="apxset"><svg viewBox="0 0 44 38"><rect x="1" y="4" width="42" height="30" rx="3" fill="#232427"/><rect x="4" y="7" width="29" height="20" fill="#8c8e8c"/><rect x="6" y="9" width="15" height="4" fill="#f0f0ee"/><rect x="6" y="15" width="15" height="4" fill="#f0f0ee"/><rect x="6" y="22" width="5" height="3" fill="#e82820"/><rect x="13" y="22" width="5" height="3" fill="#e82820"/><rect x="24" y="22" width="7" height="3" fill="#1edc28"/><circle cx="38" cy="11" r="3" fill="#0b0b0c" stroke="#8b8e93"/><rect x="35" y="25" width="6" height="3" fill="#2f8cff"/></svg><span>Nastavení na APEXu<small>přímo na displeji</small></span></a>
- <a class="b" href="#" data-open="web/napoveda.html"><svg viewBox="0 0 44 38"><circle cx="22" cy="19" r="16" fill="#1e5fa8" stroke="#123c6b" stroke-width="2"/><path d="M16.5 14.5a5.5 5.5 0 1 1 7.6 5c-1.5.7-2.1 1.7-2.1 3.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="22" cy="28.5" r="2.2" fill="#fff"/></svg><span>Nápověda<small>ovládání a diagnostika</small></span></a>
+ <a class="t" href="#" data-open="web/sluzby.html"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><b>Hledání spojů</b><span class="s">Odjezdy ze zastávky a služba</span></a>
+ <a class="t" href="#" data-open="web/nastaveni.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><b>Nastavení</b><span class="s">Čas, přihlášení, ev. číslo, ozvěna, jas</span></a>
+ <a class="t" href="#" id="apxset"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10"/></svg></span><b>Nastavení na APEXu</b><span class="s">Totéž přímo na displeji</span></a>
+ <a class="t" href="#" data-open="web/napoveda.html"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h0"/></svg></span><b>Nápověda</b><span class="s">Ovládání a diagnostika</span></a>
 </div>
-<div class="sec">Dokumenty PDF</div>
+<h2 class="g">PDF</h2>
 <div class="grid">
- <a class="b" target="_blank" rel="noopener" href="../pdf/prehled_sluzeb.pdf"><svg viewBox="0 0 44 38"><path d="M9 1h18l9 9v27H9z" fill="#fff" stroke="#6a6c6e" stroke-width="1.5"/><path d="M27 1v9h9" fill="#dcdcdc" stroke="#6a6c6e" stroke-width="1.5"/><rect x="4" y="18" width="24" height="11" rx="1.5" fill="#d12a1f"/><text x="16" y="26.5" font-family="DVSans,sans-serif" font-weight="700" font-size="8.5" fill="#fff" text-anchor="middle">PDF</text><path d="M13 33h18" stroke="#9a9c9e" stroke-width="1.6"/></svg><span>Přehled služeb<small>všechny služby a spoje</small></span></a>
- <a class="b" target="_blank" rel="noopener" href="../pdf/sluzebni_texty.pdf"><svg viewBox="0 0 44 38"><path d="M9 1h18l9 9v27H9z" fill="#fff" stroke="#6a6c6e" stroke-width="1.5"/><path d="M27 1v9h9" fill="#dcdcdc" stroke="#6a6c6e" stroke-width="1.5"/><rect x="4" y="18" width="24" height="11" rx="1.5" fill="#d12a1f"/><text x="16" y="26.5" font-family="DVSans,sans-serif" font-weight="700" font-size="8.5" fill="#fff" text-anchor="middle">PDF</text><path d="M13 33h18" stroke="#9a9c9e" stroke-width="1.6"/></svg><span>Služební texty<small>kódy textů a zastávek</small></span></a>
+ <a class="t" target="_blank" rel="noopener" href="../pdf/prehled_sluzeb.pdf"><span class="ic r"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><b>Přehled služeb</b><span class="s">Všechny služby a spoje</span></a>
+ <a class="t" target="_blank" rel="noopener" href="../pdf/sluzebni_texty.pdf"><span class="ic r"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><b>Služební texty</b><span class="s">Kódy textů a zastávek</span></a>
 </div>
 </div>
 <script>
