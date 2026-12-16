@@ -6,6 +6,7 @@
   try {
     [D, AM] = await Promise.all([fetch('data/data.json').then(r => r.json()), fetch('data/audio.json').then(r => r.json())]);
   } catch (e) { $('loading').textContent = 'Nepodařilo se načíst data. Otevřete stránku přes web (GitHub Pages), ne jako soubor.'; return; }
+  try { await Promise.all(['400 20px DVSans', '700 20px DVSans', '400 20px LibSerif'].map(f => document.fonts.load(f))); } catch (e) {}
   const eng = new ApexEngine.Engine(D, AM, (file) => audio.play(file));
   audio.echo = eng.echo;
   const disp = new ApexDisplay(cv, eng, audio);

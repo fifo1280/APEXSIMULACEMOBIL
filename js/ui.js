@@ -6,7 +6,9 @@
   const RED = [232, 40, 32], ORANGE = [246, 150, 30], GREEN = [30, 220, 40], YELLOW = [236, 226, 0], DARK = [30, 30, 34], BTN = [226, 226, 224];
   const PHONES = ['POLICIE CR            - 158', 'ZACHRANNA SLUZBA - 155', 'HASICI                    - 150', 'MESTSKA POLICIE   - 156',
     'DISPECINK TRAM     - 485 344 192', 'DISPECINK BUS       - 485 344 193', 'INFOCENTRUM         - 485 344 183'];
-  const SANS = '"LibSans","Liberation Sans",Arial,sans-serif', SERIF = '"LibSerif","Liberation Serif","Times New Roman",serif';
+  // noční zobrazení jako na skutečném APEXu: černé pozadí, jantarové písmo a ikony
+  const N_BG = [6, 6, 6], N_FIELD = [22, 20, 18], N_AMB = [255, 168, 66], N_LINE = [120, 72, 24];
+  const SANS = '"DVSans","DejaVu Sans",Verdana,sans-serif', SERIF = '"LibSerif","Liberation Serif","Times New Roman",serif';
 
   class Display {
     constructor(canvas, eng, audio) {
@@ -21,46 +23,46 @@
     }
     flash(t, s) { this.msg = t; this.msgUntil = Date.now() + (s || 2) * 1000; }
     // ---------------------------------------------------------------- primitiva
-    col(c, text) {
+    col(c, text, line) {
       if (c == null) return null;
       if (typeof c === 'string') return c;
       let [r, g, b] = c;
       if (this.night && this.cx !== 'raw') {
         const mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        if (this.cx === 'dim' || (mx && (mx - mn) / mx > 0.30)) [r, g, b] = [r * .62, g * .62, b * .62];
-        else if (this.cx === 'amber' && L < .5) [r, g, b] = [235, 235, 235];
-        else if (text) [r, g, b] = [238, 238, 238];
-        else if (L >= .85) [r, g, b] = [36, 36, 38];
-        else if (L >= .32) [r, g, b] = [6, 6, 6];
+        if (this.cx === 'dim' || (mx && (mx - mn) / mx > 0.30)) [r, g, b] = [r * .8, g * .8, b * .8];
+        else if (this.cx === 'amber') [r, g, b] = L < .5 ? N_AMB : N_BG;
+        else if (text) [r, g, b] = N_AMB;
+        else if (line && L >= .32) [r, g, b] = N_LINE;
+        else if (L >= .85) [r, g, b] = N_FIELD;
+        else if (L >= .32) [r, g, b] = N_BG;
       }
       return `rgb(${r | 0},${g | 0},${b | 0})`;
     }
-    noLine(fill, outline) { return this.night && outline && fill && typeof fill !== 'string' && this.cx !== 'raw' && this.col(fill) === 'rgb(36,36,38)'; }
+    noLine(fill, outline) { return this.night && outline && fill && typeof fill !== 'string' && this.cx !== 'raw' && this.col(fill) === 'rgb(22,20,18)'; }
     rect(x0, y0, x1, y1, fill, outline, lw) {
       const c = this.ctx;
       if (this.noLine(fill, outline)) outline = null;
-      if (this.night && fill && (x1 - x0) * (y1 - y0) > 250000 && this.col(fill) === 'rgb(6,6,6)') fill = [64, 64, 67];
       if (fill) { c.fillStyle = this.col(fill); c.fillRect(x0, y0, x1 - x0, y1 - y0); }
-      if (outline) { lw = lw || 1; c.strokeStyle = this.col(outline); c.lineWidth = lw; c.strokeRect(x0 + lw / 2, y0 + lw / 2, x1 - x0 - lw, y1 - y0 - lw); }
+      if (outline) { lw = lw || 1; c.strokeStyle = this.col(outline, false, true); c.lineWidth = lw; c.strokeRect(x0 + lw / 2, y0 + lw / 2, x1 - x0 - lw, y1 - y0 - lw); }
     }
     rrect(x0, y0, x1, y1, r, fill, outline, lw) {
       const c = this.ctx; if (this.noLine(fill, outline)) outline = null;
       c.beginPath(); c.roundRect(x0, y0, x1 - x0, y1 - y0, r);
       if (fill) { c.fillStyle = this.col(fill); c.fill(); }
-      if (outline) { c.strokeStyle = this.col(outline); c.lineWidth = lw || 1; c.stroke(); }
+      if (outline) { c.strokeStyle = this.col(outline, false, true); c.lineWidth = lw || 1; c.stroke(); }
     }
     ellipse(x0, y0, x1, y1, fill, outline, lw) {
       const c = this.ctx; c.beginPath(); c.ellipse((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0, 0, 7);
       if (fill) { c.fillStyle = this.col(fill); c.fill(); }
-      if (outline) { c.strokeStyle = this.col(outline); c.lineWidth = lw || 1; c.stroke(); }
+      if (outline) { c.strokeStyle = this.col(outline, false, true); c.lineWidth = lw || 1; c.stroke(); }
     }
     line(x0, y0, x1, y1, color, w) {
-      const c = this.ctx; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = this.col(color); c.lineWidth = w || 1; c.lineCap = 'butt'; c.stroke();
+      const c = this.ctx; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = this.col(color, false, true); c.lineWidth = w || 1; c.lineCap = 'butt'; c.stroke();
     }
     poly(pts, fill) { const c = this.ctx; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fillStyle = this.col(fill); c.fill(); }
     seg(pts, color, w) {
       const c = this.ctx; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]));
-      c.strokeStyle = this.col(color); c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt';
+      c.strokeStyle = this.col(color, false, true); c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt';
     }
     font(size, bold, serif) { return (bold ? 'bold ' : '') + size + 'px ' + (serif ? SERIF : SANS); }
     text(str, x, y, o) {
@@ -77,10 +79,10 @@
       g.addColorStop(0, mk(1.04, 16)); g.addColorStop(1, mk(.89, -4));
       c.beginPath(); c.roundRect(x0, y0, w, h, r); c.fillStyle = g; c.fill();
       c.save(); c.beginPath(); c.roundRect(x0, y0, w, h, r); c.clip();
-      c.strokeStyle = mk(.3, 255 * .7); c.lineWidth = 3.2; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
+      c.strokeStyle = this.night ? mk(1.8, 40) : mk(.3, 255 * .7); c.lineWidth = 3.2; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
       c.strokeStyle = mk(.4, 0); c.beginPath(); c.moveTo(x1, y0); c.lineTo(x1, y1); c.lineTo(x0, y1); c.stroke();
       c.restore();
-      c.beginPath(); c.roundRect(x0 + .5, y0 + .5, w - 1, h - 1, r); c.strokeStyle = mk(.4, 0); c.lineWidth = 1; c.stroke();
+      c.beginPath(); c.roundRect(x0 + .5, y0 + .5, w - 1, h - 1, r); c.strokeStyle = (this.night && f === 'rgb(22,20,18)') ? `rgb(${N_LINE})` : mk(.4, 0); c.lineWidth = 1; c.stroke();
     }
     // ---------------------------------------------------------------- prvky
     btn(rect, label, o) {
@@ -109,7 +111,7 @@
     escBtn(rect) { this.btn(rect, 'esc', { fill: YELLOW, fg: [170, 80, 10], action: ['esc'], icon: 'door', size: 20 }); }
     tri(rect, dir, fg, onColor) {
       let [x0, y0, x1, y1] = rect; fg = fg || DARK;
-      if (this.night && !onColor) { fg = [230, 230, 230]; this.cx = 'raw'; }
+      if (this.night && !onColor) { fg = N_AMB; this.cx = 'raw'; }
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, s = Math.min(x1 - x0, y1 - y0) * .28;
       const P = { l: [[cx + s, cy - s * 1.2], [cx + s, cy + s * 1.2], [cx - s, cy]], r: [[cx - s, cy - s * 1.2], [cx - s, cy + s * 1.2], [cx + s, cy]],
         u: [[cx - s * 1.2, cy + s], [cx + s * 1.2, cy + s], [cx, cy - s]], d: [[cx - s * 1.2, cy - s], [cx + s * 1.2, cy - s], [cx, cy + s]] };
@@ -117,7 +119,7 @@
     }
     chev(rect, dir) {
       const [x0, y0, x1, y1] = rect, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = 17, h = 8;
-      const fg = this.night ? [230, 230, 230] : [30, 30, 34]; if (this.night) this.cx = 'raw';
+      const fg = this.night ? N_AMB : [30, 30, 34]; if (this.night) this.cx = 'raw';
       const p = dir === 'u' ? [[cx - w, cy + h / 2], [cx, cy - h / 2], [cx + w, cy + h / 2]] : [[cx - w, cy - h / 2], [cx, cy + h / 2], [cx + w, cy - h / 2]];
       this.seg(p, fg, 3); this.cx = null;
     }
@@ -132,7 +134,7 @@
     }
     framed(rect, fill, action) {
       const [x0, y0, x1, y1] = rect;
-      this.cx = 'raw'; this.rect(x0, y0, x1, y1, this.night ? [228, 228, 228] : [255, 255, 255], this.night ? [205, 205, 205] : [235, 235, 235], 1);
+      this.cx = 'raw'; if (this.night) this.rect(x0, y0, x1, y1, N_LINE, N_LINE, 1); else this.rect(x0, y0, x1, y1, [255, 255, 255], [235, 235, 235], 1);
       this.cx = 'dim'; this.rrect(x0 + 4, y0 + 4, x1 - 4, y1 - 4, 2, fill); this.cx = null;
       if (action) this.buttons.push([rect, action]);
     }
@@ -163,7 +165,7 @@
     btnContent(rect, label, fg, icon) {
       const [x0, y0, x1, y1] = rect, cy = (y0 + y1) / 2, ix = x0 + 18;
       if (icon === 'menu') this.menuIcon(ix, cy - 17, fg); else this.speaker(ix, cy, fg);
-      this.text(label, x0 + 120, cy, { size: 29, bold: true, fill: fg, align: 'center' });
+      this.text(label, x0 + 124, cy, { size: 25, bold: true, fill: fg, align: 'center' });
     }
     // ---------------------------------------------------------------- obrazovky
     main() {
@@ -171,13 +173,13 @@
       this.text('Cílová zastávka', 8, 17, lab); this.text('Příští zastávka', 8, 131, lab);
       let tgt = info.target, nxt = info.next_stop;
       if (!e.driver) { tgt = 'Odpočet uzavřen'; nxt = 'Nepřihlášen'; }
-      this.field([6, 31, 416, 106], tgt, 46, { clip: true }); this.field([6, 144, 417, 218], nxt, 46, { clip: true });
+      this.field([6, 31, 416, 106], tgt, 42, { clip: true }); this.field([6, 144, 417, 218], nxt, 42, { clip: true });
       this.cx = 'amber';
       const ic = [52, 52, 54];
       for (let i = 0; i < 5; i++) { const h_ = 6 + i * 5.5; this.rrect(447 + i * 6.6, 36 - h_, 451.4 + i * 6.6, 36, 1.2, ic); }
       const gk = [30, 30, 30];
       this.ellipse(494.5, 9.5, 511.5, 26.5, null, gk, 3); this.poly([[495, 22], [511, 22], [503, 36]], gk); this.ellipse(499, 13, 507, 21, GREY_BG);
-      this.cx = 'raw';
+      this.cx = this.night ? 'amber' : 'raw';
       const dk = [22, 22, 24];
       this.line(458, 56, 463, 60, dk, 2); this.line(463, 60, 466, 60, dk, 2);
       this.poly([[456, 62], [490, 62], [493, 80], [453, 80]], dk); this.poly([[457.5, 64], [488.5, 64], [490.5, 78], [455.5, 78]], [205, 206, 204]);
@@ -191,11 +193,11 @@
       this.text('Odjezd', 436, 133, lab); this.text('Služba/linka', 606, 133, lab); this.text('Odchylka', 436, 237, lab); this.text('Ev. číslo', 606, 237, lab);
       this.field([434, 145, 592, 218], info.dep, 45, { align: 'center' }); this.field([604, 145, 782, 218], info.line_txt, 41, { align: 'center' });
       this.field([434, 248, 592, 320], info.dev != null ? devText(info.dev) : '', 45, { align: 'center' }); this.field([605, 248, 783, 320], e.evc, 45, { align: 'center' });
-      const grey = [206, 208, 204];
-      this.framed([10, 342, 197, 424], grey, ['goto', 'menu']); this.btnContent([10, 342, 197, 424], 'Menu', [50, 50, 50], 'menu');
-      this.btn([220, 342, 317, 424], '', { fill: RED, action: ['step', -1], flat: true }); this.tri([220, 342, 317, 424], 'l', DARK, true);
-      this.btn([345, 342, 443, 424], '', { fill: e.skipmode ? ORANGE : RED, action: e.skipmode ? ['skipoff'] : ['noop'], flat: true }); this.tri([345, 342, 443, 424], 'u', DARK, true);
-      this.btn([470, 342, 567, 424], '', { fill: RED, action: ['step', 1], flat: true }); this.tri([470, 342, 567, 424], 'r', DARK, true);
+      const grey = this.night ? [190, 112, 40] : [206, 208, 204];
+      this.framed([10, 342, 197, 424], grey, ['goto', 'menu']); this.btnContent([10, 342, 197, 424], 'Menu', this.night ? [40, 22, 6] : [50, 50, 50], 'menu');
+      this.btn([220, 342, 317, 424], '', { fill: RED, action: ['step', -1], flat: true }); this.tri([220, 342, 317, 424], 'l', [88, 26, 28], true);
+      this.btn([345, 342, 443, 424], '', { fill: e.skipmode ? ORANGE : RED, action: e.skipmode ? ['skipoff'] : ['noop'], flat: true }); this.tri([345, 342, 443, 424], 'u', [88, 26, 28], true);
+      this.btn([470, 342, 567, 424], '', { fill: RED, action: ['step', 1], flat: true }); this.tri([470, 342, 567, 424], 'r', [88, 26, 28], true);
       this.framed([596, 342, 783, 424], e.annFlash > 0 ? WHITE : GREEN, ['announce']); this.btnContent([596, 342, 783, 424], 'Vyhlaš', [30, 80, 30], 'speaker');
     }
     panelBox(x0, y0, x1, y1, title, sub) {
@@ -379,7 +381,7 @@
     }
     render() {
       const c = this.ctx; this.buttons = []; this.cx = null;
-      this.rect(0, 0, W, H, this.night ? [64, 64, 67] : GREY_BG);
+      this.rect(0, 0, W, H, this.night ? N_BG : GREY_BG);
       const s = this.screen;
       if (['main', 'menu', 'menu2', 'announcer', 'version', 'skip', 'bright'].includes(s) && s !== 'skip') this.main();
       if (s === 'menu') this.menu(); else if (s === 'menu2') this.menu2(); else if (s === 'settings') this.settings();
