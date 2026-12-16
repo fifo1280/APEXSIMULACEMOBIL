@@ -6,8 +6,8 @@
   const RED = [232, 40, 32], ORANGE = [246, 150, 30], GREEN = [30, 220, 40], YELLOW = [236, 226, 0], DARK = [30, 30, 34], BTN = [226, 226, 224];
   const PHONES = ['POLICIE CR            - 158', 'ZACHRANNA SLUZBA - 155', 'HASICI                    - 150', 'MESTSKA POLICIE   - 156',
     'DISPECINK TRAM     - 485 344 192', 'DISPECINK BUS       - 485 344 193', 'INFOCENTRUM         - 485 344 183'];
-  // noční zobrazení jako na skutečném APEXu: černé pozadí, jantarové písmo a ikony
-  const N_BG = [6, 6, 6], N_FIELD = [22, 20, 18], N_AMB = [255, 168, 66], N_LINE = [120, 72, 24];
+  // noční zobrazení jako na skutečném APEXu: černé pozadí, bílé písmo a ikony
+  const N_BG = [6, 6, 6], N_FIELD = [26, 26, 28], N_AMB = [236, 236, 236], N_LINE = [88, 88, 92];
   const SANS = '"DVSans","DejaVu Sans",Verdana,sans-serif', SERIF = '"LibSerif","Liberation Serif","Times New Roman",serif';
 
   class Display {
@@ -38,7 +38,7 @@
       }
       return `rgb(${r | 0},${g | 0},${b | 0})`;
     }
-    noLine(fill, outline) { return this.night && outline && fill && typeof fill !== 'string' && this.cx !== 'raw' && this.col(fill) === 'rgb(22,20,18)'; }
+    noLine(fill, outline) { return this.night && outline && fill && typeof fill !== 'string' && this.cx !== 'raw' && this.col(fill) === 'rgb(26,26,28)'; }
     rect(x0, y0, x1, y1, fill, outline, lw) {
       const c = this.ctx;
       if (this.noLine(fill, outline)) outline = null;
@@ -82,7 +82,7 @@
       c.strokeStyle = this.night ? mk(1.8, 40) : mk(.3, 255 * .7); c.lineWidth = 3.2; c.beginPath(); c.moveTo(x0, y1); c.lineTo(x0, y0); c.lineTo(x1, y0); c.stroke();
       c.strokeStyle = mk(.4, 0); c.beginPath(); c.moveTo(x1, y0); c.lineTo(x1, y1); c.lineTo(x0, y1); c.stroke();
       c.restore();
-      c.beginPath(); c.roundRect(x0 + .5, y0 + .5, w - 1, h - 1, r); c.strokeStyle = (this.night && f === 'rgb(22,20,18)') ? `rgb(${N_LINE})` : mk(.4, 0); c.lineWidth = 1; c.stroke();
+      c.beginPath(); c.roundRect(x0 + .5, y0 + .5, w - 1, h - 1, r); c.strokeStyle = (this.night && f === 'rgb(26,26,28)') ? `rgb(${N_LINE})` : mk(.4, 0); c.lineWidth = 1; c.stroke();
     }
     // ---------------------------------------------------------------- prvky
     btn(rect, label, o) {
@@ -193,8 +193,8 @@
       this.text('Odjezd', 436, 133, lab); this.text('Služba/linka', 606, 133, lab); this.text('Odchylka', 436, 237, lab); this.text('Ev. číslo', 606, 237, lab);
       this.field([434, 145, 592, 218], info.dep, 45, { align: 'center' }); this.field([604, 145, 782, 218], info.line_txt, 41, { align: 'center' });
       this.field([434, 248, 592, 320], info.dev != null ? devText(info.dev) : '', 45, { align: 'center' }); this.field([605, 248, 783, 320], e.evc, 45, { align: 'center' });
-      const grey = this.night ? [190, 112, 40] : [206, 208, 204];
-      this.framed([10, 342, 197, 424], grey, ['goto', 'menu']); this.btnContent([10, 342, 197, 424], 'Menu', this.night ? [40, 22, 6] : [50, 50, 50], 'menu');
+      const grey = this.night ? [96, 98, 102] : [206, 208, 204];
+      this.framed([10, 342, 197, 424], grey, ['goto', 'menu']); this.btnContent([10, 342, 197, 424], 'Menu', this.night ? [236, 236, 236] : [50, 50, 50], 'menu');
       this.btn([220, 342, 317, 424], '', { fill: RED, action: ['step', -1], flat: true }); this.tri([220, 342, 317, 424], 'l', [88, 26, 28], true);
       this.btn([345, 342, 443, 424], '', { fill: e.skipmode ? ORANGE : RED, action: e.skipmode ? ['skipoff'] : ['noop'], flat: true }); this.tri([345, 342, 443, 424], 'u', [88, 26, 28], true);
       this.btn([470, 342, 567, 424], '', { fill: RED, action: ['step', 1], flat: true }); this.tri([470, 342, 567, 424], 'r', [88, 26, 28], true);

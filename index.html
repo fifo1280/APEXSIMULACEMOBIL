@@ -17,25 +17,16 @@
 html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 /* #root se na výšku otočí o 90° – celá aplikace je tak vždy "na šířku" a neskáče při otáčení telefonu */
 #root{position:fixed;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0}
-/* skříň skutečného APEXu: černý plast, zapuštěný displej, vpravo kulaté tlačítko, mřížka reproduktoru, USB a logo */
-#app{position:absolute;inset:0;display:flex;flex-direction:row;background:radial-gradient(120% 140% at 30% 20%,#333539 0,#232427 45%,#18191b 100%);padding:6px}
-#stage{flex:1;min-width:0;position:relative;overflow:hidden;margin:6px;border-radius:10px;background:#0d0e0f;box-shadow:inset 0 2px 6px #000,inset 0 0 0 1px #000,0 1px 0 #ffffff14}
-#cv{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#8c8e8c;touch-action:none;border-radius:2px;box-shadow:0 0 0 2px #050505,0 0 0 3px #2a2c2f}
-#bar{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px;padding:6px 6px 6px 4px;width:76px}
-#bar .hw{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 9.5px "DVSans",system-ui,sans-serif;color:#8d9096;background:none;border:0;padding:0;letter-spacing:.02em}
-#bMenu .knob{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0b0b0c 0 52%,#3d3f43 56%,#8b8e93 66%,#2b2d30 74%,#16171a 100%);box-shadow:0 2px 4px #000c,inset 0 1px 1px #ffffff30}
-#bMenu:active .knob{background:radial-gradient(circle at 50% 50%,#1d3a5a 0 52%,#3d3f43 56%,#8b8e93 66%,#2b2d30 74%,#16171a 100%)}
-#bar .grille{width:46px;height:40px;background:radial-gradient(circle,#050506 1.7px,transparent 2.1px) 0 0/7px 7px;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 92%,transparent 100%);mask:radial-gradient(ellipse 50% 50%,#000 92%,transparent 100%);opacity:.9}
-#bar .rub{width:52px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(#2a2c2f,#1a1b1d);box-shadow:0 1px 2px #000,inset 0 1px 0 #ffffff1c;color:#c9ccd1}
-#bar .rub svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#bar .hw:active .rub{background:#141517;color:#fff}
-#bLock.on .rub{color:#ffb04a}
-#bar .usb{width:34px;height:20px;border-radius:3px;background:linear-gradient(#0b0b0c,#202124);box-shadow:inset 0 1px 2px #000,0 1px 0 #ffffff12;position:relative}
-#bar .usb:after{content:"";position:absolute;left:12px;top:6px;width:9px;height:7px;border-radius:2px;background:#2f8cff;box-shadow:0 0 6px 2px #2f8cffaa}
-#bar .logo{font:700 13px "LibSerif",Georgia,serif;color:#76797e;border:1.5px solid #5f6266;border-radius:50%;padding:2px 9px;letter-spacing:.06em;text-shadow:0 1px 0 #000}
+#app{position:absolute;inset:0;display:flex;flex-direction:row;background:#1c1d20}
+#stage{flex:1;min-width:0;position:relative;overflow:hidden}
+#cv{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#8c8e8c;touch-action:none}
+#bar{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px}
+#bar .hw{width:58px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 10px system-ui,sans-serif;color:#e8e8e6;background:#2b2d31;border:1px solid #3a3d42;border-radius:12px;padding:0}
+#bar .hw svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar .hw:active{background:#3a3d42}
+#bLock.on{color:#ffb04a}
 #app.port{flex-direction:column}
-#app.port #bar{flex-direction:row;width:auto;padding:4px 10px calc(6px + env(safe-area-inset-bottom))}
-#app.port #bar .grille{width:60px;height:34px}
+#app.port #bar{flex-direction:row;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1c1d20;z-index:50}
 #panelLayer{position:absolute;inset:0;background:#000;z-index:10}
 #panelLayer[hidden],#bAnn[hidden],#bClose[hidden]{display:none}
@@ -54,12 +45,9 @@ html,body{margin:0;height:100%;background:#1c1d20;color:#e8e8e6;font-family:syst
 <div id="app">
   <div id="stage"><canvas id="cv" width="800" height="450"></canvas></div>
   <div id="bar">
-    <button id="bMenu" class="hw" aria-label="Nabídka"><span class="knob"></span>Nabídka</button>
-    <div class="grille" aria-hidden="true"></div>
-    <button id="bLock" class="hw" aria-label="Zámek otáčení"><span class="rub"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="lockP" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span id="lockT">Otáčení</span></button>
-    <button id="bFs" class="hw" aria-label="Celá obrazovka"><span class="rub"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>Celá obr.</button>
-    <div class="usb" aria-hidden="true"></div>
-    <div class="logo" aria-hidden="true">APEX</div>
+    <button id="bMenu" class="hw" aria-label="Nabídka"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Nabídka</button>
+    <button id="bLock" class="hw" aria-label="Zámek otáčení"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="lockP" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockT">Otáčení</span></button>
+    <button id="bFs" class="hw" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Celá obr.</button>
   </div>
 </div>
 <div id="panelLayer" hidden><iframe id="panelFrame" src="about:blank"></iframe></div>
